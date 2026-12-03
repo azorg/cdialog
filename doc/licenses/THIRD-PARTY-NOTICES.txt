@@ -1,0 +1,22 @@
+cdialog: сторонние компоненты
+=============================
+
+cdialog статически включает следующие сторонние Go-модули. Полные
+тексты лицензий лежат рядом с этим файлом.
+
+  Компонент                          Версия    Лицензия      Файл лицензии
+  ---------------------------------- --------- ------------- ----------------------------
+  github.com/gdamore/tcell/v2         v2.13.10  Apache-2.0    tcell-LICENSE.txt
+  github.com/gdamore/encoding         v1.0.1    Apache-2.0    gdamore-encoding-LICENSE.txt
+  github.com/lucasb-eyer/go-colorful  v1.3.0    MIT           go-colorful-LICENSE.txt
+  github.com/rivo/uniseg              v0.4.7    MIT           uniseg-LICENSE.txt
+  golang.org/x/sys                    v0.38.0   BSD-3-Clause  x-sys-LICENSE.txt
+  golang.org/x/term                   v0.37.0   BSD-3-Clause  x-term-LICENSE.txt
+  golang.org/x/text                   v0.31.0   BSD-3-Clause  x-text-LICENSE.txt
+
+tcell и её компоненты распространяются по Apache License 2.0;
+уведомления об авторских правах сохраняются в текстах лицензий.
+Остальные компоненты используют пермиссивные лицензии (MIT/BSD),
+совместимые с MIT-лицензией самого cdialog.
+
+Тестовая зависимость github.com/creack/pty (MIT) в бинарник не входит.

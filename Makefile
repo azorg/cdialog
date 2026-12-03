@@ -1,0 +1,112 @@
+# Makefile для cdialog - Clear Dialog, простой Go-альтернативы dialog(1).
+#
+# Цели: make help. Бинарник собирается только в bin/.
+# Версия из VERSION.txt и git-хеш подставляются линкером в cdialog.Version.
+
+export LC_ALL = C
+
+.DEFAULT_GOAL := all
+
+PRJ          := github.com/azorg/cdialog
+VERSION_FILE := VERSION.txt
+VERSION      := $(shell cat $(VERSION_FILE) 2>/dev/null | tr -d '[:space:]')
+GIT_HASH     := $(shell git rev-parse --short HEAD 2>/dev/null)
+VERSION_STR  := $(VERSION)
+ifneq ($(GIT_HASH),)
+VERSION_STR  := $(VERSION)+$(GIT_HASH)
+endif
+
+GO       ?= go
+OUTDIR   ?= bin
+BIN      := $(OUTDIR)/cdialog
+PREFIX   ?= /usr/local
+DESTDIR  ?=
+ARGS     ?=
+LDFLAGS  := -s -w -X $(PRJ).Version=$(VERSION_STR)
+
+COVER_FILE := test-cover.out
+COVER_HTML := test-cover.html
+
+.PHONY: all build run demo test test-race cover vet fmt simplify fmt-check \
+	check ci install uninstall clean help
+
+help:
+	@echo "cdialog $(VERSION_STR) - targets:"
+	@echo "  make                 - same as 'make build' (default)"
+	@echo "  make build           - static bin/cdialog (CGO_ENABLED=0)"
+	@echo "  make run ARGS='...'  - build and run cdialog with ARGS"
+	@echo "  make demo            - interactive demo of all widgets (TTY)"
+	@echo "  make test            - go test ./..."
+	@echo "  make test-race       - go test -race -count=1 ./..."
+	@echo "  make cover           - coverage + $(COVER_HTML)"
+	@echo "  make vet             - go vet ./..."
+	@echo "  make fmt simplify    - rewrite formatting"
+	@echo "  make fmt-check       - fail if gofmt -s is needed"
+	@echo "  make check           - fmt-check + vet + test"
+	@echo "  make ci              - check + build + test-race (as in CI)"
+	@echo "  make install         - install binary and man page into PREFIX"
+	@echo "  make uninstall       - remove installed files"
+	@echo "  make clean           - build and coverage artifacts"
+
+all: build
+
+build:
+	@mkdir -p $(OUTDIR)
+	CGO_ENABLED=0 $(GO) build -ldflags "$(LDFLAGS)" -o $(BIN) ./cmd/cdialog
+	@ls -lh $(BIN) | awk '{print ">>> $(BIN) size:", $$5}'
+
+run: build
+	$(BIN) $(ARGS)
+
+demo: build
+	tests/cdialog-demo.sh
+
+test:
+	$(GO) test ./...
+
+test-race:
+	$(GO) test -race -count=1 ./...
+
+cover:
+	$(GO) test -coverprofile=$(COVER_FILE) -covermode=atomic ./...
+	@$(GO) tool cover -html=$(COVER_FILE) -o $(COVER_HTML)
+	@rm -f $(COVER_FILE)
+	@echo ">>> coverage: $(COVER_HTML)"
+
+vet:
+	$(GO) vet ./...
+
+fmt:
+	gofmt -w -s .
+
+simplify:
+	gofmt -l -w -s .
+
+fmt-check:
+	@out=$$(gofmt -l -s .); \
+	if [ -n "$$out" ]; then \
+		echo "gofmt -s is needed:" >&2; echo "$$out" >&2; exit 1; \
+	fi
+
+check: fmt-check vet test
+
+ci: check build test-race
+
+install: build
+	install -d $(DESTDIR)$(PREFIX)/bin
+	install -m 0755 $(BIN) $(DESTDIR)$(PREFIX)/bin/cdialog
+	install -d $(DESTDIR)$(PREFIX)/share/man/man1
+	install -m 0644 doc/man/cdialog.1 $(DESTDIR)$(PREFIX)/share/man/man1/cdialog.1
+	install -d $(DESTDIR)$(PREFIX)/share/doc/cdialog/licenses
+	install -m 0644 README.md SPEC.txt $(DESTDIR)$(PREFIX)/share/doc/cdialog/
+	install -m 0644 doc/CODING-STANDARD.txt $(DESTDIR)$(PREFIX)/share/doc/cdialog/
+	install -m 0644 doc/licenses/*.txt $(DESTDIR)$(PREFIX)/share/doc/cdialog/licenses/
+
+uninstall:
+	rm -f $(DESTDIR)$(PREFIX)/bin/cdialog
+	rm -f $(DESTDIR)$(PREFIX)/share/man/man1/cdialog.1
+	rm -rf $(DESTDIR)$(PREFIX)/share/doc/cdialog
+
+clean:
+	rm -rf $(OUTDIR)
+	rm -f $(COVER_FILE) $(COVER_HTML)

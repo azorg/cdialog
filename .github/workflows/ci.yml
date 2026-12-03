@@ -1,0 +1,47 @@
+# CI cdialog: сборка, статические проверки и тесты (включая -race).
+#
+# Зависимости tcell/uniseg - pure Go: CGO, X11 и GUI-заголовки не нужны.
+# PTY-тесты используют /dev/ptmx и в стандартном Linux-раннере доступны.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # VCS-штамп в CI не нужен и падает при несовпадении владельца
+      # рабочего каталога; локальная сборка штамп сохраняет.
+      GOFLAGS: -buildvcs=false
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+          cache: true
+
+      - name: go build
+        run: CGO_ENABLED=0 go build ./...
+
+      - name: vet
+        run: go vet ./...
+
+      - name: gofmt
+        run: make fmt-check
+
+      - name: unit tests
+        run: go test -timeout 10m ./...
+
+      - name: race
+        run: go test -race -count=1 -timeout 15m ./...
+
+      - name: build binary
+        run: make build

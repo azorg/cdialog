@@ -1,0 +1,315 @@
+// File: "args.go"
+// Разбор dialog-совместимого CLI для cdialog (подмножество).
+
+package cdialog
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+// Kind - виджет.
+type Kind int
+
+// Виджеты cdialog.
+const (
+	KindMenu Kind = iota
+	KindInput
+	KindYesNo
+	KindMsg
+	KindChecklist
+	KindRadio
+	KindPassword
+	KindGauge
+	KindInfo
+)
+
+// Item - пункт списка (tag - возвращаемое значение, desc - отображение,
+// On - отмеченный пункт для --checklist/--radiolist).
+type Item struct {
+	Tag  string
+	Desc string
+	On   bool
+}
+
+// Command - разобранная команда cdialog.
+type Command struct {
+	Kind        Kind
+	Title       string
+	Text        string
+	Height      int
+	Width       int
+	MenuHeight  int
+	Items       []Item
+	Init        string
+	DefaultItem string
+	DefaultNo   bool
+	Stdout      bool
+	Clear       bool
+	Separate    bool
+	Insecure    bool
+	BackTitle   string
+	ExtraButton bool
+	ExtraLabel  string
+	Gauge       int
+	OKLabel     string
+	CancelLabel string
+	Help        bool
+	Version     bool
+}
+
+// Parse разбирает аргументы (без имени программы) в Command.
+func Parse(args []string) (*Command, error) {
+	c := &Command{OKLabel: "OK", CancelLabel: "Cancel", ExtraLabel: "Back"}
+	i := 0
+	nextVal := func(opt string) (string, error) {
+		if i+1 >= len(args) {
+			return "", fmt.Errorf("%s: missing argument", opt)
+		}
+		i++
+		return args[i], nil
+	}
+	atoi := func(opt, v string) (int, error) {
+		n, err := strconv.Atoi(v)
+		if err != nil {
+			return 0, fmt.Errorf("%s: bad number %q", opt, v)
+		}
+		return n, nil
+	}
+
+	for ; i < len(args); i++ {
+		a := args[i]
+		switch a {
+		case "--title":
+			v, err := nextVal(a)
+			if err != nil {
+				return nil, err
+			}
+			c.Title = v
+		case "--backtitle":
+			v, err := nextVal(a)
+			if err != nil {
+				return nil, err
+			}
+			c.BackTitle = v
+		case "--ok-label", "--cancel-label", "--extra-label":
+			v, err := nextVal(a)
+			if err != nil {
+				return nil, err
+			}
+			switch a {
+			case "--ok-label":
+				c.OKLabel = v
+			case "--cancel-label":
+				c.CancelLabel = v
+			default:
+				c.ExtraLabel = v
+				c.ExtraButton = true
+			}
+		case "--extra-button":
+			c.ExtraButton = true
+		case "--default-item":
+			v, err := nextVal(a)
+			if err != nil {
+				return nil, err
+			}
+			c.DefaultItem = v
+		case "--stdout":
+			c.Stdout = true
+		case "--defaultno":
+			c.DefaultNo = true
+		case "--separate-output":
+			c.Separate = true
+		case "--insecure":
+			c.Insecure = true
+		case "--clear", "--no-shadow", "--no-cancel",
+			"--nocancel", "--no-collapse", "--keep-tite", "--keepwindow",
+			"--cr-wrap", "--scrollbar":
+			if a == "--clear" {
+				c.Clear = true
+			}
+		case "--help", "-h":
+			c.Help = true
+		case "--version":
+			c.Version = true
+		case "--menu":
+			return parseMenu(c, args, i, atoi)
+		case "--inputbox":
+			return parse3(c, args, i, KindInput, atoi)
+		case "--yesno":
+			return parse3(c, args, i, KindYesNo, atoi)
+		case "--msgbox":
+			return parse3(c, args, i, KindMsg, atoi)
+		case "--password":
+			return parse3(c, args, i, KindPassword, atoi)
+		case "--infobox":
+			return parse3(c, args, i, KindInfo, atoi)
+		case "--checklist":
+			return parseList(c, args, i, KindChecklist, atoi)
+		case "--radiolist":
+			return parseList(c, args, i, KindRadio, atoi)
+		case "--gauge":
+			return parseGauge(c, args, i, atoi)
+		default:
+			if strings.HasPrefix(a, "--") {
+				// Неизвестный флаг: пропускаем без значения (толерантно).
+				continue
+			}
+			return nil, fmt.Errorf("unexpected argument %q", a)
+		}
+	}
+	if c.Help || c.Version {
+		return c, nil
+	}
+	return nil, fmt.Errorf("no widget specified (use --menu/--inputbox/--yesno/--msgbox/--checklist/--radiolist/--password/--infobox/--gauge)")
+}
+
+// parse3 разбирает виджеты с форматом: TEXT HEIGHT WIDTH [INIT].
+func parse3(c *Command, args []string, i int, k Kind,
+	atoi func(string, string) (int, error)) (*Command, error) {
+
+	c.Kind = k
+	pos := args[i+1:]
+	if len(pos) < 3 {
+		return nil, fmt.Errorf("%s: need TEXT HEIGHT WIDTH", args[i])
+	}
+	c.Text = pos[0]
+	h, err := atoi(args[i], pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi(args[i], pos[2])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width = h, w
+	if (k == KindInput || k == KindPassword) && len(pos) >= 4 {
+		c.Init = pos[3]
+	}
+	return c, nil
+}
+
+// parseMenu разбирает --menu TEXT H W MENU_H TAG DESC [TAG DESC ...].
+func parseMenu(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+
+	c.Kind = KindMenu
+	pos := args[i+1:]
+	if len(pos) < 5 {
+		return nil, fmt.Errorf("--menu: need TEXT HEIGHT WIDTH MENU_HEIGHT TAG DESC ...")
+	}
+	c.Text = pos[0]
+	h, err := atoi("--menu", pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--menu", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	mh, err := atoi("--menu", pos[3])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.MenuHeight = h, w, mh
+	rest := pos[4:]
+	if len(rest) == 0 || len(rest)%2 != 0 {
+		return nil, fmt.Errorf("--menu: items must be TAG DESC pairs")
+	}
+	for j := 0; j < len(rest); j += 2 {
+		c.Items = append(c.Items, Item{Tag: rest[j], Desc: rest[j+1]})
+	}
+	return c, nil
+}
+
+// parseList разбирает --checklist/--radiolist:
+// TEXT H W MENU_H TAG DESC STATUS [TAG DESC STATUS ...].
+func parseList(c *Command, args []string, i int, k Kind,
+	atoi func(string, string) (int, error)) (*Command, error) {
+
+	c.Kind = k
+	pos := args[i+1:]
+	if len(pos) < 7 {
+		return nil, fmt.Errorf("%s: need TEXT HEIGHT WIDTH MENU_HEIGHT TAG DESC STATUS ...", args[i])
+	}
+	c.Text = pos[0]
+	h, err := atoi(args[i], pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi(args[i], pos[2])
+	if err != nil {
+		return nil, err
+	}
+	mh, err := atoi(args[i], pos[3])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.MenuHeight = h, w, mh
+	rest := pos[4:]
+	if len(rest)%3 != 0 {
+		return nil, fmt.Errorf("%s: items must be TAG DESC STATUS triples", args[i])
+	}
+	for j := 0; j < len(rest); j += 3 {
+		on, err := parseOn(rest[j+2])
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", args[i], err)
+		}
+		c.Items = append(c.Items, Item{Tag: rest[j], Desc: rest[j+1], On: on})
+	}
+	return c, nil
+}
+
+// parseOn разбирает состояние пункта списка.
+func parseOn(s string) (bool, error) {
+	switch strings.ToLower(s) {
+	case "on", "1", "yes", "true":
+		return true, nil
+	case "off", "0", "no", "false":
+		return false, nil
+	}
+	return false, fmt.Errorf("bad item status %q (on|off)", s)
+}
+
+// parseGauge разбирает --gauge TEXT H W [PERCENT].
+func parseGauge(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+
+	c.Kind = KindGauge
+	pos := args[i+1:]
+	if len(pos) < 3 {
+		return nil, fmt.Errorf("--gauge: need TEXT HEIGHT WIDTH [PERCENT]")
+	}
+	c.Text = pos[0]
+	h, err := atoi("--gauge", pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--gauge", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width = h, w
+	if len(pos) >= 4 {
+		n, err := atoi("--gauge", pos[3])
+		if err != nil {
+			return nil, err
+		}
+		c.Gauge = clampPercent(n)
+	}
+	return c, nil
+}
+
+// clampPercent ограничивает значение шкалы диапазоном 0..100.
+func clampPercent(n int) int {
+	if n < 0 {
+		return 0
+	}
+	if n > 100 {
+		return 100
+	}
+	return n
+}
+
+// EOF: "args.go"

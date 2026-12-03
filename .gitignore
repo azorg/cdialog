@@ -32,3 +32,21 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# cdialog: артефакты сборки и прогонов
+/bin/
+/test-cover.html
+/test-cover.out
+/coverage.html
+/coverage.txt
+/coverage.out
+*.log
+/dist/
+
+# Случайные сборки в корне не коммитим
+/cdialog
+
+# Временные файлы редакторов
+*.swp
+*.swo
+*~
