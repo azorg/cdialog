@@ -891,6 +891,9 @@ func (u *ui) list(c *Command) (string, int) {
 				mark = "[X]"
 			}
 			line := prefix + mark + " " + it.Desc
+			if c.Kind == KindTreeView && it.Depth > 0 {
+				line = strings.Repeat("  ", it.Depth) + line
+			}
 			u.text(bx+2, listY+row, truncate(line, bw-4), st)
 		}
 		u.buttons(bs.labels, focusBtn, bx, by+bh-2, bw, tcell.StyleDefault)

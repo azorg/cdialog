@@ -20,9 +20,9 @@ doc/ai/PARITY-MATRIX.txt                 Дата: 2026.12.12
     --tailbox/--tailboxbg | file h w | да | UI | follow; bg - сразу
     --programbox/--progressbox | text h w | да | UI | stdin
     --pause | text h w sec | да | UI/matrix | -
-    --buildlist | text h w lh tag item status... | частично | UI | базово
-    --inputmenu | text h w mh tag item... | частично | UI | базово
-    --treeview | ... depth | частично | UI | плоский вывод
+    --buildlist | text h w lh tag item status... | да | UI | базово
+    --inputmenu | text h w mh tag item... | да | UI | базово
+    --treeview | ... depth | да | UI | с глубиной
     --rangebox | text h w min max def | да | UI/matrix | базово
     --timebox | text h w hh mm ss | да | UI/matrix | базово
     --calendar | text h w day month year | да | UI/matrix | базово
@@ -33,4 +33,4 @@ doc/ai/PARITY-MATRIX.txt                 Дата: 2026.12.12
     --prgbox | text cmd h w | да | UI/matrix | shell
 
     Легенда: да - реализовано и покрыто; нет - запланировано.
-    Полный паритет - цель 0.1.0; 0.0.2 - фундамент, 0.0.3 - формы (P1).
+    0.1.0 - функциональный паритет (все виджеты); нюансы/полировка - debt/TODO.

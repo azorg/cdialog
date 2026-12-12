@@ -5,6 +5,4 @@
 [ ] CD-0003  Покрытие тестами: поднять root до >=90% (сейчас 85%); план: doc/ai/plans
 [ ] CD-0004  Проверить реальный терминал/PTY на Astra/Aurora; протокол, если нельзя автоматизировать
 [x] CD-0012  P2: textbox/tailbox(follow)/pause/programbox/progressbox/prgbox — сделано
-[~] CD-0013  P3: rangebox/timebox/inputmenu — базово; treeview/buildlist — нюансы
-[~] CD-0014  P4: calendar/fselect/dselect/editbox — базово; браузер/нюансы
-[ ] CD-0015  P5: mixedgauge/prgbox; полный паритет 0.1.0
+[ ] CD-0020  Полировка паритета: точные статусы buildlist/treeview, follow/tailboxbg, нюансы fselect/editbox
