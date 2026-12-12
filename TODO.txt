@@ -4,7 +4,7 @@
 [ ] CD-0002  Снимок API как гейт: поддерживать при изменении API; ссылка: doc/ai/quality/DECISIONS.txt D-01
 [ ] CD-0003  Покрытие тестами: поднять root до >=90% (сейчас 85%); план: doc/ai/plans
 [ ] CD-0004  Проверить реальный терминал/PTY на Astra/Aurora; протокол, если нельзя автоматизировать
-[ ] CD-0012  P2: textbox/tailbox/tailboxbg/programbox/progressbox/pause
+[~] CD-0012  P2: textbox/tailbox/pause сделаны; programbox/progressbox/tailboxbg-follow — осталось
 [ ] CD-0013  P3: buildlist/inputmenu/treeview/rangebox/timebox
 [ ] CD-0014  P4: fselect/dselect/editbox/calendar
 [ ] CD-0015  P5: mixedgauge/prgbox; полный паритет 0.1.0

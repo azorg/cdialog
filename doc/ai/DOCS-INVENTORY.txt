@@ -1,0 +1,53 @@
+cdialog                                  ИНВЕНТАРЬ ДОКУМЕНТОВ
+doc/ai/DOCS-INVENTORY.txt                Дата: 2026.12.12
+Статус: действует
+
+    ТИП | ПУТЬ | СТАТУС | ВЛАДЕЛЕЦ | ПРОВЕРКА
+    ----|------|--------|----------|----------
+    NORM | doc/SPEC/SPEC.txt | действует | Автор | docs-check/spec-review
+    NORM | VERSION.txt | действует | Автор | docs-check
+    NORM | doc/SPEC/IDEA.txt | информативный | Автор | ревью
+    NORM | doc/SPEC/SPEC-A-architecture.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-B-data-model.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-C-domain-rules.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-D-interfaces.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-E-nfr.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-F-security.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-G-test-basis.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-I-open-issues.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-J-external-norms.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-N-doc-tree.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-O-contracts.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-R-tools.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-S-certification.txt | действует | Автор | docs-check/spec-review
+    NORM | doc/SPEC/SPEC-U-normative-refs.txt | действует | Автор | docs-check/spec-review
+    DERIVED | doc/SPEC/README.txt | действует | Автор | docs-check
+    DERIVED | README.md | действует | Автор | docs-check
+    NORM | AGENTS.md | действует | Автор | docs-check
+    NORM | doc/CODING-STANDARD.txt | действует | Автор | docs-check
+    WORK | TODO.txt | действует | Автор | сессия/docs-check
+    WORK | PLAN.md | действует | Автор | сессия/docs-check
+    DERIVED | doc/SPEC/SPEC-H-traceability.txt | действует | Автор | trace-check
+    DERIVED | doc/man/cdialog.1 | действует | Автор | docs-check
+    DERIVED | doc/release/cdialog.md | действует | Автор | build-docs --check
+    WORK | doc/ai/README.txt | действует | Автор | docs-check
+    WORK | doc/ai/STATE.txt | действует | Автор | сессия
+    WORK | doc/ai/STRUCTURE.txt | действует | Автор | docs-check
+    WORK | doc/ai/PARITY-MATRIX.txt | действует | Автор | session
+    WORK | doc/ai/plans/README.txt | действует | Автор | docs-check
+    WORK | doc/ai/plans/0001.plan-bootstrap.txt | выполнен | Автор | -
+    WORK | doc/ai/plans/0002.plan-dialog-parity.txt | в работе | Автор | session
+    WORK | doc/ai/bugs/README.txt | действует | Автор | docs-check
+    WORK | doc/ai/bugs/0001.menu-height.txt | исправлен | Автор | -
+    WORK | doc/ai/bugs/0002.no-tty-fini.txt | исправлен | Автор | -
+    WORK | doc/ai/debt/README.txt | действует | Автор | docs-check
+    WORK | doc/ai/debt/TECH-DEBT.txt | действует | Автор | session
+    WORK | doc/ai/quality/DECISIONS.txt | действует | Автор | session
+    WORK | doc/ai/quality/COVERAGE-BASELINE.txt | действует | Автор | metrics
+    GEN  | doc/ai/index/TRACE.txt | генерируется | trace.sh | trace-check
+    GEN  | doc/SPEC/SPEC-contracts.snapshot | генерируется | api-snapshot.sh | api-check
+    HIST | doc/history/ | пусто | Автор | README архива при появлении
+    WORK | tests/matrix-dialog.sh | действует | Автор | matrix
+    WORK | tests/no-tty.sh | действует | Автор | check
+    WORK | tests/docs.sh | действует | Автор | check
+    WORK | tests/cdialog-demo.sh | действует | Автор | demo

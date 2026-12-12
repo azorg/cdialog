@@ -48,6 +48,9 @@ Usage:
   cdialog [options] --form       TEXT HEIGHT WIDTH FORM_H LABEL LY LX ITEM IY IX FLEN ILEN [...]
   cdialog [options] --mixedform  ... ITYPE [...]
   cdialog [options] --passwordform ...
+  cdialog [options] --textbox    FILE HEIGHT WIDTH
+  cdialog [options] --tailbox    FILE HEIGHT WIDTH
+  cdialog [options] --pause      TEXT HEIGHT WIDTH SECONDS
 
 Options:
   --title TEXT        window title
@@ -172,6 +175,12 @@ func runOn(c *Command, s tcell.Screen) (res string, code int) {
 		code = u.gauge(c)
 	case KindForm, KindMixedForm, KindPasswordForm:
 		res, code = u.form(c)
+	case KindTextbox:
+		code = u.textbox(c)
+	case KindPause:
+		code = u.pause(c)
+	case KindTailbox, KindTailboxBG:
+		code = u.tailbox(c)
 	}
 	if c.Clear {
 		s.Clear()

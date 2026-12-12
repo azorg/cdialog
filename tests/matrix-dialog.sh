@@ -79,6 +79,9 @@ case_run msgbox Enter -- --stdout --msgbox "hello" 0 0
 case_run infobox Enter -- --stdout --infobox "hello" 0 0
 case_run form one Down two Enter -- --stdout --form "f" 0 0 3 "A:" 1 1 "" 1 10 10 10 "B:" 2 1 "" 2 10 10 10
 case_run passwordform abc Enter -- --stdout --passwordform "f" 0 0 3 "A:" 1 1 "" 1 10 10 10
+printf 'one\ntwo\nthree\n' > "$TMP/text.txt"
+case_run textbox Enter -- --stdout --textbox "$TMP/text.txt" 0 0
+case_run pause Enter -- --stdout --pause "wait" 0 0 1
 
 # Регресс no-tty (bugs/0002) - отдельный сценарий.
 if [ -x bin/cdialog ]; then

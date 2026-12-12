@@ -16,10 +16,10 @@ doc/ai/PARITY-MATRIX.txt                 Дата: 2026.12.12
     --form | text h w fh label y x item y x flen ilen... | да | UI/matrix | -
     --mixedform | ... + itype | да | UI/parse | -
     --passwordform | ... | да | UI/matrix | -
-    --textbox | file h w | нет | - | P2
-    --tailbox/--tailboxbg | file h w | нет | - | P2
+    --textbox | file h w | да | UI/matrix | -
+    --tailbox/--tailboxbg | file h w | частично | UI | статический показ; follow - P2
     --programbox/--progressbox | text h w | нет | - | P2
-    --pause | text h w sec | нет | - | P2
+    --pause | text h w sec | да | UI/matrix | -
     --buildlist | text h w lh tag item status... | нет | - | P3
     --inputmenu | text h w mh tag item... | нет | - | P3
     --treeview | ... depth | нет | - | P3

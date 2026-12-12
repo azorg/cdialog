@@ -44,6 +44,9 @@ cdialog                                     СПЕЦИФИКАЦИЯ ТРЕБО�
                   МЕТКА Y X ЗНАЧЕНИЕ Y X FLEN ILEN [...]
      --mixedform  то же + ITYPE (0 text, 1 hidden, 2 readonly)
      --passwordform то же, все поля hidden
+     --textbox    ФАЙЛ ВЫСОТА ШИРИНА
+     --tailbox    ФАЙЛ ВЫСОТА ШИРИНА (--tailboxbg - фон)
+     --pause      ТЕКСТ ВЫСОТА ШИРИНА СЕКУНД
      --yesno      ТЕКСТ ВЫСОТА ШИРИНА
      --msgbox     ТЕКСТ ВЫСОТА ШИРИНА
      --infobox    ТЕКСТ ВЫСОТА ШИРИНА
@@ -134,6 +137,9 @@ cdialog                                     СПЕЦИФИКАЦИЯ ТРЕБО�
      Tab/Backtab уходят на кнопки; Enter в поле завершает форму (OK);
      результат - значения по строке; hidden показывает '*', readonly
      не редактируется. Ctrl+C/Esc - общие правила.
+4.11. --textbox/--tailbox: файл с прокруткой (Up/Down/PgUp/PgDn/Home/
+     End), Enter/Esc; ошибка чтения - 255. --pause: текст и таймер;
+     Enter/Esc раньше, Ctrl+C - 130; по истечении - 0.
 4.10. Ctrl+C в любом виджете возвращает 130. Esc отменяет только текущий
       виджет и возвращает 255.
 
@@ -254,6 +260,8 @@ cdialog                                     СПЕЦИФИКАЦИЯ ТРЕБО�
     REQ-UI-004 (MUST) Input/password/yesno/msgbox/infobox/gauge - по §4.
     REQ-UI-005 (MUST) form/mixedform/passwordform - аргументы/поля/
     типы/навигация/результат по §2.2, §4.9a.
+    REQ-UI-006 (MUST) textbox/tailbox/pause - файл/таймер/прокрутка/
+    коды по §2.2, §4.11.
     REQ-API-001 (MUST) Parse/Run/Execute/Progress/ошибки - по §5.
     REQ-API-002 (MUST) API без глобального состояния, кроме Version.
     REQ-QA-001 (MUST) Тесты/race/gofmt/vet; дефект - регресс.

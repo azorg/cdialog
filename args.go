@@ -26,6 +26,10 @@ const (
 	KindForm
 	KindMixedForm
 	KindPasswordForm
+	KindTextbox
+	KindTailbox
+	KindTailboxBG
+	KindPause
 )
 
 // FormField - поле --form/--mixedform/--passwordform.
@@ -60,6 +64,8 @@ type Command struct {
 	Items       []Item
 	Fields      []FormField
 	FormHeight  int
+	File        string
+	Seconds     int
 	Init        string
 	DefaultItem string
 	DefaultNo   bool
@@ -169,6 +175,14 @@ func Parse(args []string) (*Command, error) {
 			return parseList(c, args, i, KindRadio, atoi)
 		case "--gauge":
 			return parseGauge(c, args, i, atoi)
+		case "--textbox":
+			return parseFileBox(c, args, i, atoi, KindTextbox)
+		case "--tailbox":
+			return parseFileBox(c, args, i, atoi, KindTailbox)
+		case "--tailboxbg":
+			return parseFileBox(c, args, i, atoi, KindTailboxBG)
+		case "--pause":
+			return parsePause(c, args, i, atoi)
 		case "--form":
 			return parseForm(c, args, i, atoi, 0)
 		case "--mixedform":
@@ -294,6 +308,54 @@ func parseOn(s string) (bool, error) {
 		return false, nil
 	}
 	return false, fmt.Errorf("bad item status %q (on|off)", s)
+}
+
+// parseFileBox разбирает --textbox/--tailbox/--tailboxbg FILE H W.
+func parseFileBox(c *Command, args []string, i int,
+	atoi func(string, string) (int, error), k Kind) (*Command, error) {
+
+	pos := args[i+1:]
+	if len(pos) < 3 {
+		return nil, fmt.Errorf("%s: need FILE HEIGHT WIDTH", args[i])
+	}
+	c.Kind = k
+	c.File = pos[0]
+	h, err := atoi(args[i], pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi(args[i], pos[2])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width = h, w
+	return c, nil
+}
+
+// parsePause разбирает --pause TEXT H W SECONDS.
+func parsePause(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+
+	c.Kind = KindPause
+	pos := args[i+1:]
+	if len(pos) < 4 {
+		return nil, fmt.Errorf("--pause: need TEXT HEIGHT WIDTH SECONDS")
+	}
+	c.Text = pos[0]
+	h, err := atoi("--pause", pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--pause", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	sec, err := atoi("--pause", pos[3])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.Seconds = h, w, sec
+	return c, nil
 }
 
 // parseForm разбирает --form/--mixedform/--passwordform:

@@ -1,6 +1,6 @@
 cdialog                                 СНИМОК КОНТРАКТОВ (СГЕНЕРИРОВАНО)
 doc/SPEC/SPEC-contracts.snapshot        Дата: 2026-12-12
-Ревизия: 178f7fd  Инструмент: go doc -all
+Ревизия: 6110fa3  Инструмент: go doc -all
 DO NOT EDIT: scripts/api-snapshot.sh --write.
 
 ================================================================
@@ -89,6 +89,8 @@ type Command struct {
 	Items       []Item
 	Fields      []FormField
 	FormHeight  int
+	File        string
+	Seconds     int
 	Init        string
 	DefaultItem string
 	DefaultNo   bool
@@ -147,6 +149,10 @@ const (
 	KindForm
 	KindMixedForm
 	KindPasswordForm
+	KindTextbox
+	KindTailbox
+	KindTailboxBG
+	KindPause
 )
     Виджеты cdialog.
 

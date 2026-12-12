@@ -2,6 +2,7 @@ cdialog — матрица трассировки (сгенерировано sc
 
 Требование | Тест | Происхождение
 -----------|-----|--------------
+REQ-API-001 | boxes_test.go:Test_Parse_TextboxPause | -
 REQ-API-001 | coverage_extra_test.go:Test_Execute_ErrorBranches | -
 REQ-API-001 | coverage_extra_test.go:Test_Progress_PublicErrors | -
 REQ-API-001 | coverage_extra_test.go:Test_Progress_ScreenUnavailable | -
@@ -27,3 +28,6 @@ REQ-UI-004 | form_test.go:Test_UI_Form_TextAndTab | -
 REQ-UI-004 | form_test.go:Test_UI_PasswordForm_HiddenValue | -
 REQ-UI-004 | ui_extra_test.go:Test_UI_YesNo_DefaultNo | -
 REQ-UI-004 | ui_extra_test.go:Test_UI_YesNo_ExtraButton | -
+REQ-UI-006 | boxes_test.go:Test_UI_Pause_AutoAndKeys | -
+REQ-UI-006 | boxes_test.go:Test_UI_Textbox_MissingFile | -
+REQ-UI-006 | boxes_test.go:Test_UI_Textbox_Scroll | -

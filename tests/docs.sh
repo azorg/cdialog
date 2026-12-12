@@ -33,5 +33,9 @@ grep -q "Версия: $v" doc/ai/STATE.txt || { echo "STATE: no version $v" >&2
 grep -q 'doc/SPEC/SPEC.txt' README.md || { echo "README: no SPEC link" >&2; fail=1; }
 grep -q 'PARITY-MATRIX' doc/ai/README.txt || { echo "doc/ai/README: no PARITY-MATRIX" >&2; fail=1; }
 grep -q 'debt' doc/ai/README.txt || { echo "doc/ai/README: no debt" >&2; fail=1; }
+[ -s doc/ai/DOCS-INVENTORY.txt ] || { echo "MISSING: doc/ai/DOCS-INVENTORY.txt" >&2; fail=1; }
+for f in "${need[@]}"; do
+    grep -qF "$f" doc/ai/DOCS-INVENTORY.txt || { echo "INVENTORY: no $f" >&2; fail=1; }
+done
 if [ "$fail" -ne 0 ]; then echo "docs-check: FAIL"; exit 1; fi
 echo "docs-check: OK (version $v, $((${#need[@]})) docs)"
