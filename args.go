@@ -23,7 +23,23 @@ const (
 	KindPassword
 	KindGauge
 	KindInfo
+	KindForm
+	KindMixedForm
+	KindPasswordForm
 )
+
+// FormField - поле --form/--mixedform/--passwordform.
+type FormField struct {
+	Label string
+	LY    int
+	LX    int
+	Value string
+	IY    int
+	IX    int
+	FLen  int
+	ILen  int
+	Type  int // 0 text, 1 hidden, 2 readonly
+}
 
 // Item - пункт списка (tag - возвращаемое значение, desc - отображение,
 // On - отмеченный пункт для --checklist/--radiolist).
@@ -42,6 +58,8 @@ type Command struct {
 	Width       int
 	MenuHeight  int
 	Items       []Item
+	Fields      []FormField
+	FormHeight  int
 	Init        string
 	DefaultItem string
 	DefaultNo   bool
@@ -151,6 +169,12 @@ func Parse(args []string) (*Command, error) {
 			return parseList(c, args, i, KindRadio, atoi)
 		case "--gauge":
 			return parseGauge(c, args, i, atoi)
+		case "--form":
+			return parseForm(c, args, i, atoi, 0)
+		case "--mixedform":
+			return parseForm(c, args, i, atoi, 1)
+		case "--passwordform":
+			return parseForm(c, args, i, atoi, 2)
 		default:
 			if strings.HasPrefix(a, "--") {
 				// Неизвестный флаг: пропускаем без значения (толерантно).
@@ -270,6 +294,73 @@ func parseOn(s string) (bool, error) {
 		return false, nil
 	}
 	return false, fmt.Errorf("bad item status %q (on|off)", s)
+}
+
+// parseForm разбирает --form/--mixedform/--passwordform:
+// TEXT H W FORM_H [LABEL LY LX ITEM IY IX FLEN ILEN [ITYPE]]...
+// mixed: itype у каждого поля; password: все поля скрытые (type=1).
+func parseForm(c *Command, args []string, i int,
+	atoi func(string, string) (int, error), mode int) (*Command, error) {
+
+	pos := args[i+1:]
+	if len(pos) < 4 {
+		return nil, fmt.Errorf("%s: need TEXT HEIGHT WIDTH FORM_HEIGHT", args[i])
+	}
+	c.Text = pos[0]
+	h, err := atoi(args[i], pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi(args[i], pos[2])
+	if err != nil {
+		return nil, err
+	}
+	fh, err := atoi(args[i], pos[3])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.FormHeight = h, w, fh
+	switch mode {
+	case 0:
+		c.Kind = KindForm
+	case 1:
+		c.Kind = KindMixedForm
+	default:
+		c.Kind = KindPasswordForm
+	}
+	rest := pos[4:]
+	step := 8
+	if mode == 1 {
+		step = 9
+	}
+	if len(rest) == 0 || len(rest)%step != 0 {
+		return nil, fmt.Errorf("%s: fields must be groups of %d values", args[i], step)
+	}
+	for j := 0; j < len(rest); j += step {
+		f := FormField{Label: rest[j]}
+		nums := []*int{&f.LY, &f.LX, &f.IY, &f.IX, &f.FLen, &f.ILen}
+		vals := []string{rest[j+1], rest[j+2], rest[j+4], rest[j+5], rest[j+6], rest[j+7]}
+		for k := range nums {
+			n, err := atoi(args[i], vals[k])
+			if err != nil {
+				return nil, err
+			}
+			*nums[k] = n
+		}
+		f.Value = rest[j+3]
+		f.Type = 0
+		if mode == 2 {
+			f.Type = 1
+		} else if mode == 1 {
+			n, err := atoi(args[i], rest[j+8])
+			if err != nil {
+				return nil, err
+			}
+			f.Type = n
+		}
+		c.Fields = append(c.Fields, f)
+	}
+	return c, nil
 }
 
 // parseGauge разбирает --gauge TEXT H W [PERCENT].

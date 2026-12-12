@@ -1,6 +1,6 @@
 cdialog                                 СНИМОК КОНТРАКТОВ (СГЕНЕРИРОВАНО)
 doc/SPEC/SPEC-contracts.snapshot        Дата: 2026-12-12
-Ревизия: 5cfd4ee  Инструмент: go doc -all
+Ревизия: 178f7fd  Инструмент: go doc -all
 DO NOT EDIT: scripts/api-snapshot.sh --write.
 
 ================================================================
@@ -87,6 +87,8 @@ type Command struct {
 	Width       int
 	MenuHeight  int
 	Items       []Item
+	Fields      []FormField
+	FormHeight  int
 	Init        string
 	DefaultItem string
 	DefaultNo   bool
@@ -107,6 +109,19 @@ type Command struct {
 
 func Parse(args []string) (*Command, error)
     Parse разбирает аргументы (без имени программы) в Command.
+
+type FormField struct {
+	Label string
+	LY    int
+	LX    int
+	Value string
+	IY    int
+	IX    int
+	FLen  int
+	ILen  int
+	Type  int // 0 text, 1 hidden, 2 readonly
+}
+    FormField - поле --form/--mixedform/--passwordform.
 
 type Item struct {
 	Tag  string
@@ -129,6 +144,9 @@ const (
 	KindPassword
 	KindGauge
 	KindInfo
+	KindForm
+	KindMixedForm
+	KindPasswordForm
 )
     Виджеты cdialog.
 

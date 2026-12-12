@@ -13,9 +13,9 @@ doc/ai/PARITY-MATRIX.txt                 Дата: 2026.12.12
     --msgbox | text h w | да | UI/PTY/matrix | прокрутка
     --infobox | text h w | да | UI/PTY | без ожидания
     --gauge | text h w [pct] | да | UI/PTY | stdin/канал
-    --form | text h w fh label y x item y x flen ilen... | нет | - | P1
-    --mixedform | ... + itype | нет | - | P1
-    --passwordform | ... | нет | - | P1
+    --form | text h w fh label y x item y x flen ilen... | да | UI/matrix | -
+    --mixedform | ... + itype | да | UI/parse | -
+    --passwordform | ... | да | UI/matrix | -
     --textbox | file h w | нет | - | P2
     --tailbox/--tailboxbg | file h w | нет | - | P2
     --programbox/--progressbox | text h w | нет | - | P2

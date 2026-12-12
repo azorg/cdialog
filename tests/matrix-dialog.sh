@@ -77,6 +77,8 @@ case_run checklist Down Space Enter -- --stdout --separate-output --checklist "p
 case_run radiolist Down Space Enter -- --stdout --radiolist "pick" 0 0 0 a one on b two off
 case_run msgbox Enter -- --stdout --msgbox "hello" 0 0
 case_run infobox Enter -- --stdout --infobox "hello" 0 0
+case_run form one Down two Enter -- --stdout --form "f" 0 0 3 "A:" 1 1 "" 1 10 10 10 "B:" 2 1 "" 2 10 10 10
+case_run passwordform abc Enter -- --stdout --passwordform "f" 0 0 3 "A:" 1 1 "" 1 10 10 10
 
 # Регресс no-tty (bugs/0002) - отдельный сценарий.
 if [ -x bin/cdialog ]; then

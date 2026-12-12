@@ -5,7 +5,7 @@
 [ ] CD-0003  Покрытие тестами: поднять root до >=90% (сейчас 85%); план: doc/ai/plans
 [ ] CD-0016  Релиз 0.0.2: VERSION/ChangeLog/man/README, gates, tag, артефакты
 [ ] CD-0004  Проверить реальный терминал/PTY на Astra/Aurora; протокол, если нельзя автоматизировать
-[ ] CD-0011  P1: --form/--mixedform/--passwordform + тесты
+[x] CD-0011  P1: --form/--mixedform/--passwordform + тесты (удалить при след. правке)
 [ ] CD-0012  P2: textbox/tailbox/tailboxbg/programbox/progressbox/pause
 [ ] CD-0013  P3: buildlist/inputmenu/treeview/rangebox/timebox
 [ ] CD-0014  P4: fselect/dselect/editbox/calendar

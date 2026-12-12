@@ -159,9 +159,15 @@ git-хеш.
 .B \-\-inputbox
 Редактор строки; Enter возвращает введённое значение.
 .TP
-.B \-\-password
+.B \-\-password, \-\-passwordbox
 Редактор строки со скрытием ввода (кроме
 .BR \-\-insecure ).
+.TP
+.B \-\-form, \-\-mixedform, \-\-passwordform
+Форма: TEXT H W FORM_H LABEL LY LX ITEM IY IX FLEN ILEN [ITYPE]...
+Поля переключаются Up/Down, Tab/Backtab - кнопки, Enter в поле - OK.
+Результат - значения по строке. mixedform: itype 0 text/1 hidden/2
+readonly; passwordform - все hidden.
 .TP
 .B \-\-yesno
 Вопрос с кнопками Yes/No; Enter нажимает кнопку с фокусом.
