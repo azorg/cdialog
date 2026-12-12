@@ -61,9 +61,10 @@ type FormField struct {
 // Item - пункт списка (tag - возвращаемое значение, desc - отображение,
 // On - отмеченный пункт для --checklist/--radiolist).
 type Item struct {
-	Tag  string
-	Desc string
-	On   bool
+	Tag   string
+	Desc  string
+	On    bool
+	Depth int
 }
 
 // Command - разобранная команда cdialog.
@@ -216,11 +217,7 @@ func Parse(args []string) (*Command, error) {
 		case "--mixedgauge":
 			return parseMixedGauge(c, args, i, atoi)
 		case "--buildlist":
-			_, err := parseList(c, args, i, KindChecklist, atoi)
-			if err == nil {
-				c.Kind = KindBuildList
-			}
-			return c, err
+			return parseBuildList(c, args, i, atoi)
 		case "--inputmenu":
 			_, err := parseMenu(c, args, i, atoi)
 			if err == nil {
@@ -228,11 +225,7 @@ func Parse(args []string) (*Command, error) {
 			}
 			return c, err
 		case "--treeview":
-			_, err := parseList(c, args, i, KindChecklist, atoi)
-			if err == nil {
-				c.Kind = KindTreeView
-			}
-			return c, err
+			return parseTreeView(c, args, i, atoi)
 		case "--editbox":
 			return parseFileBox(c, args, i, atoi, KindEditBox)
 		case "--fselect":
@@ -364,6 +357,82 @@ func parseOn(s string) (bool, error) {
 		return false, nil
 	}
 	return false, fmt.Errorf("bad item status %q (on|off)", s)
+}
+
+// parseBuildList разбирает TEXT H W LH TAG ITEM STATUS [...]
+func parseBuildList(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+	pos := args[i+1:]
+	if len(pos) < 4 {
+		return nil, fmt.Errorf("--buildlist: need TEXT H W LH TAG ITEM STATUS ...")
+	}
+	c.Kind = KindBuildList
+	c.Text = pos[0]
+	h, err := atoi("--buildlist", pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--buildlist", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	lh, err := atoi("--buildlist", pos[3])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.MenuHeight = h, w, lh
+	rest := pos[4:]
+	if len(rest)%3 != 0 {
+		return nil, fmt.Errorf("--buildlist: groups of TAG ITEM STATUS")
+	}
+	for j := 0; j < len(rest); j += 3 {
+		st, err := atoi("--buildlist", rest[j+2])
+		if err != nil {
+			return nil, err
+		}
+		c.Items = append(c.Items, Item{Tag: rest[j], Desc: rest[j+1], On: st != 0})
+	}
+	return c, nil
+}
+
+// parseTreeView разбирает TEXT H W LH TAG ITEM STATUS DEPTH [...]
+func parseTreeView(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+	pos := args[i+1:]
+	if len(pos) < 4 {
+		return nil, fmt.Errorf("--treeview: need TEXT H W LH TAG ITEM STATUS DEPTH ...")
+	}
+	c.Kind = KindTreeView
+	c.Text = pos[0]
+	h, err := atoi("--treeview", pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--treeview", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	lh, err := atoi("--treeview", pos[3])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.MenuHeight = h, w, lh
+	rest := pos[4:]
+	if len(rest)%4 != 0 {
+		return nil, fmt.Errorf("--treeview: groups of TAG ITEM STATUS DEPTH")
+	}
+	for j := 0; j < len(rest); j += 4 {
+		st, err := atoi("--treeview", rest[j+2])
+		if err != nil {
+			return nil, err
+		}
+		d, err := atoi("--treeview", rest[j+3])
+		if err != nil {
+			return nil, err
+		}
+		c.Items = append(c.Items, Item{Tag: rest[j], Desc: rest[j+1], On: st != 0, Depth: d})
+	}
+	return c, nil
 }
 
 // parsePrgBox разбирает --prgbox TEXT CMD HEIGHT WIDTH.

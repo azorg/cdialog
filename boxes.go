@@ -89,9 +89,72 @@ func (u *ui) textbox(c *Command) int {
 	}
 }
 
-// tailbox - статический показ файла (P2: follow/tailboxbg - следующий шаг).
+type tailTick struct{ when time.Time }
+
+func (e tailTick) When() time.Time { return e.when }
+
+// tailbox - показ файла с периодическим перечитыванием (follow).
 func (u *ui) tailbox(c *Command) int {
-	return u.textbox(c)
+	top := 0
+	timer := time.NewTicker(500 * time.Millisecond)
+	defer timer.Stop()
+	go func() {
+		for range timer.C {
+			_ = u.s.PostEvent(tailTick{when: time.Now()})
+		}
+	}()
+	for {
+		lines, err := readLines(c.File)
+		if err != nil {
+			return 255
+		}
+		u.s.Clear()
+		u.backtitle(c)
+		bx, by, bw, bh := u.geom(c, 50, 12)
+		u.frame(bx, by, bw, bh, c.Title, tcell.StyleDefault)
+		h := bh - 2
+		if h < 1 {
+			h = 1
+		}
+		if len(lines) > h && top == 0 {
+			top = len(lines) - h
+		}
+		if top > len(lines)-1 {
+			top = len(lines) - 1
+		}
+		if top < 0 {
+			top = 0
+		}
+		for i := 0; i < h && top+i < len(lines); i++ {
+			u.text(bx+1, by+1+i, truncate(lines[top+i], bw-2), tcell.StyleDefault)
+		}
+		u.s.Show()
+		switch e := u.s.PollEvent().(type) {
+		case tailTick:
+			if len(lines) > h {
+				top = len(lines) - h
+			}
+		case *tcell.EventResize:
+			u.s.Sync()
+		case *tcell.EventKey:
+			switch e.Key() {
+			case tcell.KeyCtrlC:
+				return CodeInterrupt
+			case tcell.KeyEscape:
+				return 255
+			case tcell.KeyEnter:
+				return 0
+			case tcell.KeyUp:
+				if top > 0 {
+					top--
+				}
+			case tcell.KeyDown:
+				if top+1 < len(lines) {
+					top++
+				}
+			}
+		}
+	}
 }
 
 // pause показывает текст и завершается через Seconds (Enter/Esc - раньше).

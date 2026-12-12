@@ -17,18 +17,18 @@ doc/ai/PARITY-MATRIX.txt                 Дата: 2026.12.12
     --mixedform | ... + itype | да | UI/parse | -
     --passwordform | ... | да | UI/matrix | -
     --textbox | file h w | да | UI/matrix | -
-    --tailbox/--tailboxbg | file h w | частично | UI | статический показ; follow - P2
+    --tailbox/--tailboxbg | file h w | да | UI | follow; bg - сразу
     --programbox/--progressbox | text h w | да | UI | stdin
     --pause | text h w sec | да | UI/matrix | -
     --buildlist | text h w lh tag item status... | частично | UI | базово
     --inputmenu | text h w mh tag item... | частично | UI | базово
-    --treeview | ... depth | частично | UI | базово
+    --treeview | ... depth | частично | UI | плоский вывод
     --rangebox | text h w min max def | да | UI/matrix | базово
     --timebox | text h w hh mm ss | да | UI/matrix | базово
     --calendar | text h w day month year | да | UI/matrix | базово
     --fselect | path h w | да | UI/matrix | без браузера
     --dselect | dir h w | да | UI/matrix | без браузера
-    --editbox | file h w | частично | UI | просмотр/возврат
+    --editbox | file h w | да | UI | базовый редактор
     --mixedgauge | text h w pct tag item... | да | UI | базово
     --prgbox | text cmd h w | да | UI/matrix | shell
 

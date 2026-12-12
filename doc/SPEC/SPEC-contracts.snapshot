@@ -1,6 +1,6 @@
 cdialog                                 СНИМОК КОНТРАКТОВ (СГЕНЕРИРОВАНО)
 doc/SPEC/SPEC-contracts.snapshot        Дата: 2026-12-12
-Ревизия: 34decd1  Инструмент: go doc -all
+Ревизия: a6af4cc  Инструмент: go doc -all
 DO NOT EDIT: scripts/api-snapshot.sh --write.
 
 ================================================================
@@ -131,9 +131,10 @@ type FormField struct {
     FormField - поле --form/--mixedform/--passwordform.
 
 type Item struct {
-	Tag  string
-	Desc string
-	On   bool
+	Tag   string
+	Desc  string
+	On    bool
+	Depth int
 }
     Item - пункт списка (tag - возвращаемое значение, desc - отображение,
     On - отмеченный пункт для --checklist/--radiolist).

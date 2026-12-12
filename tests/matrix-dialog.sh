@@ -87,6 +87,7 @@ case_run time Enter -- --stdout --timebox "t" 0 0 1 2 3
 case_run calendar Enter -- --stdout --calendar "c" 0 0 1 1 2026
 case_run fselect Enter -- --stdout --fselect "/tmp/tb.txt" 0 0
 case_run dselect Enter -- --stdout --dselect "/tmp" 0 0
+case_run editbox Tab Enter -- --stdout --editbox "$TMP/text.txt" 0 0
 case_run prgbox Enter -- --stdout --prgbox "p" "printf hi" 0 0
 
 # Регресс no-tty (bugs/0002) - отдельный сценарий.

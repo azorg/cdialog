@@ -39,3 +39,5 @@ REQ-UI-006 | misc_test.go:Test_UI_PrgBox | -
 REQ-UI-006 | misc_test.go:Test_UI_ProgramBox | -
 REQ-UI-006 | misc_test.go:Test_UI_RangeBox | -
 REQ-UI-006 | misc_test.go:Test_UI_TimeBox | -
+REQ-UI-007 | misc_test.go:Test_Parse_BuildTreeInputMenu | -
+REQ-UI-007 | misc_test.go:Test_UI_InputMenu_Enter | -

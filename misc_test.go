@@ -117,3 +117,31 @@ func Test_UI_MixedGauge(t *testing.T) {
 		t.Fatalf("mixedgauge code=%d", code)
 	}
 }
+
+// spec: REQ-UI-007
+func Test_Parse_BuildTreeInputMenu(t *testing.T) {
+	c, err := Parse([]string{"--buildlist", "b", "0", "0", "0", "a", "one", "1", "b", "two", "0"})
+	if err != nil || c.Kind != KindBuildList || len(c.Items) != 2 || !c.Items[0].On {
+		t.Fatalf("buildlist = %+v,%v", c, err)
+	}
+	c, err = Parse([]string{"--treeview", "t", "0", "0", "0", "a", "one", "1", "0", "b", "two", "0", "1"})
+	if err != nil || c.Kind != KindTreeView || len(c.Items) != 2 || c.Items[1].Depth != 1 {
+		t.Fatalf("treeview = %+v,%v", c, err)
+	}
+	c, err = Parse([]string{"--inputmenu", "m", "0", "0", "0", "a", "one", "b", "two"})
+	if err != nil || c.Kind != KindInputMenu || len(c.Items) != 2 {
+		t.Fatalf("inputmenu = %+v,%v", c, err)
+	}
+}
+
+// spec: REQ-UI-007
+func Test_UI_InputMenu_Enter(t *testing.T) {
+	c, err := Parse([]string{"--stdout", "--inputmenu", "m", "0", "0", "0", "a", "one", "b", "two"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, code := runSim(t, c, key(tcell.KeyEnter))
+	if code != 0 || res != "a" {
+		t.Fatalf("inputmenu = %q,%d", res, code)
+	}
+}
