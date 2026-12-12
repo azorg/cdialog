@@ -14,9 +14,9 @@ cdialog                                      СОСТОЯНИЕ РАЗРАБОТ
     dialog(1).
   - Корневой пакет cdialog: args.go, cdialog.go, ui.go, progress.go,
     doc.go; cmd/cdialog/main.go.
-  - Виджеты: menu, checklist, radiolist, inputbox, password, yesno,
-    msgbox, infobox, gauge; API Execute и Progress.
-  - Документация: README.md, SPEC.txt, AGENTS.md,
+  - Виджеты: menu, checklist, radiolist, inputbox, passwordbox, yesno,
+    msgbox, infobox, gauge, form/mixedform/passwordform; API Execute/Progress.
+  - Документация: README.md, doc/SPEC/SPEC.txt, AGENTS.md,
     doc/CODING-STANDARD.txt, doc/ai/*, man-страница.
   - Сборка: Makefile (статический bin/cdialog, версия из VERSION.txt),
     CI GitHub Actions, .gitignore.
@@ -44,8 +44,8 @@ cdialog                                      СОСТОЯНИЕ РАЗРАБОТ
            (go.mod + ldflags), проверить bin/cdialog --version.
   CD-0003  Фаза 2: прогнать сценарные тесты TUI/инсталляторов
            потребителей; убедиться, что поведение не изменилось.
-  CD-0004  Релиз 0.0.2: матрица/harness, тесты, тег (по запросу Автора).
-  CD-0010  Паритет dialog: P0 матрица/harness (сделано), P1-P5 — план 0002.
+  CD-0004  Релиз 0.0.2: сделан (тег v0.0.2); текущая — 0.0.3 (P1 формы).
+  CD-0010  Паритет dialog: P0/P1 (матрица/формы) сделаны; P2-P5 — план 0002.
 
 ------------------------------------------------------------------------------
 РИСКИ

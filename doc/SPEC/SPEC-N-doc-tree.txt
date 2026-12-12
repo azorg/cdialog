@@ -6,7 +6,7 @@ doc/SPEC/SPEC-N-doc-tree.txt             Дата: 2026.12.12
 
     doc/SPEC/SPEC.txt      нормативное ядро
     doc/SPEC/IDEA.txt      замысел (информативный)
-    doc/SPEC/SPEC-A..U     приложения
+    doc/SPEC/SPEC-A..U     приложения (A-G, H, I, J, N, O, R, S, U)
     doc/SPEC/README.txt    индекс/правила
 
 2.  Рабочие

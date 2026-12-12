@@ -5,8 +5,8 @@ doc/SPEC/SPEC-B-data-model.txt           Дата: 2026.12.12
 
 1.  Command
 
-    Виджет (menu/checklist/radiolist/inputbox/password/yesno/msgbox/
-    infobox/gauge), текст, размеры (высота/ширина/высота списка), пункты
+    Виджет (menu/checklist/radiolist/inputbox/passwordbox/yesno/msgbox/
+    infobox/gauge/form/mixedform/passwordform), текст, размеры (высота/ширина/высота списка), пункты
     (тег/описание/ON-OFF), начальное значение, опции (title/backtitle/
     stdout/default-item/ok/cancel/extra/separate/insecure/clear).
 

@@ -165,11 +165,12 @@ tests/cdialog-demo.sh  интерактивная демонстрация вс�
 
 | Документ | Что внутри |
 |---|---|
-| [`SPEC.txt`](SPEC.txt) | требования и контракт (source of truth) |
+| [`doc/SPEC/SPEC.txt`](doc/SPEC/SPEC.txt) | требования и контракт (source of truth) |
 | [`AGENTS.md`](AGENTS.md) | правила работы AI-агентов |
 | [`doc/CODING-STANDARD.txt`](doc/CODING-STANDARD.txt) | стандарт кода |
 | [`doc/ai/STRUCTURE.txt`](doc/ai/STRUCTURE.txt) | карта файлов и каталогов |
 | [`doc/ai/STATE.txt`](doc/ai/STATE.txt) | текущее состояние работ |
+| [`doc/ai/PARITY-MATRIX.txt`](doc/ai/PARITY-MATRIX.txt) | матрица паритета с dialog |
 | [`doc/ai/plans/`](doc/ai/plans/) | планы развития |
 | [`doc/man/cdialog.1`](doc/man/cdialog.1) | man-страница |
 | `ChangeLog.ai` | история AI-сессий |
