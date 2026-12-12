@@ -88,7 +88,22 @@ fmt-check:
 		echo "gofmt -s is needed:" >&2; echo "$$out" >&2; exit 1; \
 	fi
 
-check: fmt-check vet test
+check: fmt-check vet test api-check trace-check
+
+api-check:
+	@bash scripts/api-snapshot.sh
+
+api-write:
+	@bash scripts/api-snapshot.sh --write
+
+trace:
+	@bash scripts/trace.sh --write
+
+trace-check:
+	@bash scripts/trace.sh
+
+docs:
+	@bash scripts/build-docs.sh --formats txt,odt,pdf --book
 
 ci: check build test-race
 

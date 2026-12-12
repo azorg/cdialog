@@ -17,6 +17,7 @@ import (
 
 // Test_PTY_Helper - дочерний процесс для pty-тестов. Запускается тем же
 // тестовым бинарником; аргументы cdialog - после "--".
+// spec: REQ-CLI-003
 func Test_PTY_Helper(t *testing.T) {
 	if os.Getenv("CDIALOG_PTY_HELPER") != "1" {
 		t.Skip("helper process only")
@@ -217,6 +218,8 @@ func runPTYSend(t *testing.T, delay time.Duration, keys []byte, repeat bool,
 // видимых пунктов и что при скрытых пунктах рисуется индикатор
 // прокрутки (дефект: cdialog игнорировал menu-height и обрезал список
 // без подсказки).
+// spec: REQ-CLI-003
+// origin: bugs/0001
 func Test_PTY_MenuHeight(t *testing.T) {
 	args := []string{"--title", "t", "--menu", "pick", "0", "0", "3"}
 	for i := 1; i <= 10; i++ {

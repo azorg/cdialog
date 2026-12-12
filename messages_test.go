@@ -21,6 +21,7 @@ func hasCyrillic(s string) bool {
 
 // Test_Messages_English проверяет, что справка и тексты ошибок разбора
 // не содержат кириллицы.
+// spec: REQ-DOC-001
 func Test_Messages_English(t *testing.T) {
 	if hasCyrillic(helpText) {
 		t.Fatal("help text must be English-only")

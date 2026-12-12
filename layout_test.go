@@ -85,6 +85,7 @@ func drawWidget(t *testing.T, w, h int, args []string) []string {
 
 // Test_Layout_FrameIntact проверяет, что текст и кнопки не перекрывают
 // рамку и не выходят за неё ни при каких размерах окна.
+// spec: REQ-UI-001
 func Test_Layout_FrameIntact(t *testing.T) {
 	cases := []struct {
 		name string

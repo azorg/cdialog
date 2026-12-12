@@ -19,6 +19,7 @@ const uidTag = "fd005d19fb012860886f1d1116d0356d"
 
 // Test_Menu_TagInDescPrintedOnce: тег, который уже есть в описании, не
 // дублируется, и описание целиком помещается в окно.
+// spec: REQ-UI-002
 func Test_Menu_TagInDescPrintedOnce(t *testing.T) {
 	rows := drawWidget(t, 100, 12, []string{"--menu", "Passports", "0",
 		"0", "0", uidTag, uidRow})

@@ -33,6 +33,7 @@ func captureFile(t *testing.T, file **os.File, f func()) string {
 	return string(data)
 }
 
+// spec: REQ-CLI-003
 func Test_EmitResult_Stdout(t *testing.T) {
 	out := captureFile(t, &os.Stdout, func() {
 		emitResult(&Command{Stdout: true}, "chosen-tag")

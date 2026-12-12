@@ -42,6 +42,7 @@ func runeKey(r rune) func(tcell.SimulationScreen) {
 	}
 }
 
+// spec: REQ-UI-002
 func Test_UI_Menu(t *testing.T) {
 	c, _ := Parse([]string{"--stdout", "--menu", "pick", "10", "40", "3",
 		"a", "one", "b", "two", "c", "three"})

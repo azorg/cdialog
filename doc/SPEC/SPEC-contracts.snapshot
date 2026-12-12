@@ -1,0 +1,145 @@
+cdialog                                 СНИМОК КОНТРАКТОВ (СГЕНЕРИРОВАНО)
+doc/SPEC/SPEC-contracts.snapshot        Дата: 2026-12-12
+Ревизия: 5cfd4ee  Инструмент: go doc -all
+DO NOT EDIT: scripts/api-snapshot.sh --write.
+
+================================================================
+PACKAGE .
+================================================================
+package cdialog // import "github.com/azorg/cdialog"
+
+Package cdialog - Clear Dialog: простая Go-альтернатива утилите dialog для
+shell-скриптов и небольших TUI-приложений.
+
+Поддерживается dialog-совместимое подмножество виджетов: --menu, --checklist,
+--radiolist, --inputbox, --password, --yesno, --msgbox, --infobox и --gauge, с
+опциями --title, --backtitle, --stdout, --default-item, --defaultno, --ok-label,
+--cancel-label, --extra-button, --extra-label, --separate-output, --insecure
+и --clear. Коды возврата: 0 - OK/Yes, 1 - Cancel/No, 3 - extra button, 130 -
+Ctrl+C (прерывание сценария), 255 - Esc/no TTY.
+
+Реализация на github.com/gdamore/tcell/v2: pure Go, без CGO; бинарник
+статический и не требует libdialog/libncurses.
+
+Для TUI-приложений есть Execute (результат без печати) и Progress (шкала по
+каналу процентов): они не парсят argv и не запускают subprocess, а работают в
+текущем процессе. Run остаётся точкой входа для shell-скриптов.
+
+CONSTANTS
+
+const CodeInterrupt = 130
+    CodeInterrupt - нажат Ctrl+C: прерывается весь сценарий, а не только
+    текущий виджет. Значение 130 = 128 + SIGINT (общепринятая конвенция shell).
+    Esc по-прежнему возвращает 255 и означает отмену виджета.
+
+const TEXT_MAX_WIDTH = 72
+    TEXT_MAX_WIDTH - предел ширины окна, вычисляемой по тексту (длинный текст
+    переносится, а не растягивает окно на весь экран).
+
+
+VARIABLES
+
+var ErrNilCommand = errors.New("cdialog: nil command")
+    ErrNilCommand - команда не передана.
+
+var ErrNoTTY = errors.New("cdialog: TUI is unavailable")
+    ErrNoTTY - TUI недоступен: TERM=dumb или нет терминала.
+
+var ErrNotWidget = errors.New("cdialog: help/version is not a widget")
+    ErrNotWidget - help/version не являются виджетом и не могут быть выполнены
+    через Execute.
+
+var Version = "0.0.0"
+    Version - версия cdialog; задаётся при сборке через -ldflags тем же номером
+    и git-хешем, что и версия приложения (см. Makefile, CDIALOG_LDFLAGS).
+
+
+FUNCTIONS
+
+func Execute(c *Command) (string, int, error)
+    Execute выполняет команду в текущем процессе и возвращает результат без
+    печати. Нужен TUI-приложению: один бинарь, без subprocess и без разбора
+    argv/вывода. Run сохраняет прежнее поведение для shell.
+
+func Progress(ctx context.Context, c *Command, updates <-chan int) (
+	code int, err error)
+    Progress показывает --gauge, управляемый каналом обновлений.
+
+    Контракт канала: каждое число - процент 0..100; закрытие канала означает
+    штатное завершение. Отмена ctx, Esc и Ctrl+C прерывают показ и возвращают
+    130/255 по общим правилам cdialog.
+
+    Функция нужна TUI-приложению: долгая операция (майнинг, cdrop) выполняется
+    в горутине и присылает прогресс, а cdialog остаётся единственным экранным
+    движком.
+
+func Run(c *Command) (code int)
+    Run выполняет команду и возвращает код возврата dialog.
+
+
+TYPES
+
+type Command struct {
+	Kind        Kind
+	Title       string
+	Text        string
+	Height      int
+	Width       int
+	MenuHeight  int
+	Items       []Item
+	Init        string
+	DefaultItem string
+	DefaultNo   bool
+	Stdout      bool
+	Clear       bool
+	Separate    bool
+	Insecure    bool
+	BackTitle   string
+	ExtraButton bool
+	ExtraLabel  string
+	Gauge       int
+	OKLabel     string
+	CancelLabel string
+	Help        bool
+	Version     bool
+}
+    Command - разобранная команда cdialog.
+
+func Parse(args []string) (*Command, error)
+    Parse разбирает аргументы (без имени программы) в Command.
+
+type Item struct {
+	Tag  string
+	Desc string
+	On   bool
+}
+    Item - пункт списка (tag - возвращаемое значение, desc - отображение,
+    On - отмеченный пункт для --checklist/--radiolist).
+
+type Kind int
+    Kind - виджет.
+
+const (
+	KindMenu Kind = iota
+	KindInput
+	KindYesNo
+	KindMsg
+	KindChecklist
+	KindRadio
+	KindPassword
+	KindGauge
+	KindInfo
+)
+    Виджеты cdialog.
+
+
+================================================================
+PACKAGE ./cmd/cdialog
+================================================================
+Command cdialog - Clear Dialog: TUI-диалоги для shell-скриптов и небольших
+приложений.
+
+Команда разбирает dialog-совместимую командную строку и вызывает cdialog.Run.
+Единственный бинарник собирается статически (CGO_ENABLED=0) и не требует
+libdialog/libncurses.
+

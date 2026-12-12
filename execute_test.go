@@ -12,6 +12,7 @@ import (
 )
 
 // Test_Execute_DumbTERM проверяет отказ без терминала.
+// spec: REQ-API-001
 func Test_Execute_DumbTERM(t *testing.T) {
 	t.Setenv("TERM", "dumb")
 	_, code, err := Execute(&Command{Kind: KindYesNo})

@@ -1,0 +1,26 @@
+cdialog — матрица трассировки (сгенерировано scripts/trace.sh; DO NOT EDIT)
+
+Требование | Тест | Происхождение
+-----------|-----|--------------
+REQ-API-001 | coverage_extra_test.go:Test_Execute_ErrorBranches | -
+REQ-API-001 | coverage_extra_test.go:Test_Progress_PublicErrors | -
+REQ-API-001 | coverage_extra_test.go:Test_Progress_ScreenUnavailable | -
+REQ-API-001 | coverage_extra_test.go:Test_Run_ScreenUnavailable | -
+REQ-API-001 | execute_test.go:Test_Execute_DumbTERM | -
+REQ-CLI-001 | args_test.go:Test_Parse_Menu | -
+REQ-CLI-002 | coverage_extra_test.go:Test_Run_Help | -
+REQ-CLI-002 | coverage_extra_test.go:Test_Run_Version | -
+REQ-CLI-003 | coverage_extra_test.go:Test_Run_DumbTERM_Extra | -
+REQ-CLI-003 | pty_linux_test.go:Test_PTY_Helper | -
+REQ-CLI-003 | pty_linux_test.go:Test_PTY_MenuHeight | -
+REQ-CLI-003 | result_test.go:Test_EmitResult_Stdout | -
+REQ-DOC-001 | messages_test.go:Test_Messages_English | -
+REQ-UI-001 | layout_test.go:Test_Layout_FrameIntact | -
+REQ-UI-001 | ui_extra_test.go:Test_UI_Buttons_NarrowAndSetBounds | -
+REQ-UI-001 | ui_extra_test.go:Test_UI_Message_ScrollKeys | -
+REQ-UI-002 | menu_test.go:Test_Menu_TagInDescPrintedOnce | -
+REQ-UI-002 | ui_test.go:Test_UI_Menu | -
+REQ-UI-004 | coverage_extra_test.go:Test_GaugeEvent_When | -
+REQ-UI-004 | coverage_extra_test.go:Test_ReadGauge_ClampsAndSkipsBadLines | -
+REQ-UI-004 | ui_extra_test.go:Test_UI_YesNo_DefaultNo | -
+REQ-UI-004 | ui_extra_test.go:Test_UI_YesNo_ExtraButton | -

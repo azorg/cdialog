@@ -4,6 +4,7 @@ package cdialog
 
 import "testing"
 
+// spec: REQ-CLI-001
 func Test_Parse_Menu(t *testing.T) {
 	c, err := Parse([]string{"--title", "T", "--stdout", "--default-item", "b",
 		"--menu", "pick", "10", "40", "3", "a", "one", "b", "two"})
