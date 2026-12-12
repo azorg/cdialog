@@ -1,3 +1,15 @@
+2026.12.12 [Сб] (модель AI-ассистент, pi) <AI/pi>
+ * ВЫПУСК 0.0.2: паритет с dialog — P0 матрица/harness, тесты.
+ * ДОБАВЛЕНО: doc/ai/PARITY-MATRIX.txt, план 0002, tests/matrix-dialog.sh
+   (system dialog + tmux: yesno/input/password/menu/checklist/radiolist/
+   msgbox/infobox/no-tty), tests/no-tty.sh, make matrix/no-tty.
+ * ИСПРАВЛЕНО: --passwordbox (синоним --password); radiolist — стрелки
+   двигают подсветку, Enter возвращает выбранный (паритет dialog);
+   баг 0002: без /dev/tty не вызывать Fini после ошибки Init (паника
+   close of nil channel) — 255 без паники.
+ * ПРОВЕРЕНО: make check, go test ./..., tests/matrix-dialog.sh (10/10),
+   tests/no-tty.sh; VERSION 0.0.2.
+
 2026.12.03 (Ср) (модель AI-ассистент, pi) <AI/pi>
  * ДОБАВЛЕНО: самостоятельный репозиторий github.com/azorg/cdialog -
    простая Go-альтернатива dialog(1): корневой пакет cdialog, команда

@@ -141,7 +141,7 @@ func Parse(args []string) (*Command, error) {
 			return parse3(c, args, i, KindYesNo, atoi)
 		case "--msgbox":
 			return parse3(c, args, i, KindMsg, atoi)
-		case "--password":
+		case "--password", "--passwordbox":
 			return parse3(c, args, i, KindPassword, atoi)
 		case "--infobox":
 			return parse3(c, args, i, KindInfo, atoi)
@@ -162,7 +162,7 @@ func Parse(args []string) (*Command, error) {
 	if c.Help || c.Version {
 		return c, nil
 	}
-	return nil, fmt.Errorf("no widget specified (use --menu/--inputbox/--yesno/--msgbox/--checklist/--radiolist/--password/--infobox/--gauge)")
+	return nil, fmt.Errorf("no widget specified (use --menu/--inputbox/--yesno/--msgbox/--checklist/--radiolist/--passwordbox/--infobox/--gauge)")
 }
 
 // parse3 разбирает виджеты с форматом: TEXT HEIGHT WIDTH [INIT].

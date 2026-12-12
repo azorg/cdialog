@@ -87,7 +87,8 @@ func Run(c *Command) (code int) {
 	res, code, err := runWith(c, s)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "cdialog: %v\n", err)
-		s.Fini()
+		// Init не удался: Fini не вызываем (tcell паникует на
+		// неинициализированном экране).
 		return 255
 	}
 	// Результат печатаем ДО Fini: иначе терминал уже вернулся в
@@ -118,8 +119,12 @@ func Execute(c *Command) (string, int, error) {
 		return "", 255, err
 	}
 	res, code, err := runWith(c, s)
+	if err != nil {
+		// Init не удался: Fini не вызываем.
+		return "", code, err
+	}
 	s.Fini()
-	return res, code, err
+	return res, code, nil
 }
 
 // runWith инициализирует экран и выполняет команду (тестируемость:

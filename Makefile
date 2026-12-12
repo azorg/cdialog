@@ -88,7 +88,7 @@ fmt-check:
 		echo "gofmt -s is needed:" >&2; echo "$$out" >&2; exit 1; \
 	fi
 
-check: fmt-check vet test api-check trace-check
+check: fmt-check vet test api-check trace-check no-tty
 
 api-check:
 	@bash scripts/api-snapshot.sh
@@ -101,6 +101,15 @@ trace:
 
 trace-check:
 	@bash scripts/trace.sh
+
+no-tty:
+	@bash tests/no-tty.sh
+
+matrix:
+	@bash tests/matrix-dialog.sh
+
+matrix-verbose:
+	@bash tests/matrix-dialog.sh --verbose
 
 docs:
 	@bash scripts/build-docs.sh --formats txt,odt,pdf --book

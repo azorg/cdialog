@@ -960,7 +960,9 @@ func (u *ui) list(c *Command) (string, int) {
 					return "", code
 				}
 				if c.Kind == KindRadio {
-					return c.Items[sel].Tag, 0
+					// Паритет dialog: стрелки двигают подсветку,
+					// Enter возвращает выбранный (Space) пункт.
+					return u.checked(c, on), 0
 				}
 				return u.checked(c, on), 0
 			case tcell.KeyRune:

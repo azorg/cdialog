@@ -1,0 +1,73 @@
+cdialog                                 ПЛАН 0002: ПАРИТЕТ С dialog
+doc/ai/plans/0002.plan-dialog-parity.txt Дата: 2026.12.12
+Автор: AI-ассистент (пилот ai-rnd)       Статус: В РАБОТЕ
+Задача: полный паритет по формам/виджетам dialog(1)
+
+1.  Контекст
+
+    Сейчас поддержаны menu/checklist/radiolist/inputbox/password/yesno/
+    msgbox/infobox/gauge. У dialog(1) 1.3 есть также form/mixedform/
+    passwordform, buildlist/inputmenu/treeview, rangebox/timebox/calendar,
+    fselect/dselect/editbox/textbox/tailbox/tailboxbg, pause/prgbox/
+    programbox/progressbox/mixedgauge. Цель - паритет по всем формам
+    (виджетам) в заявленном подмножестве поведения.
+
+2.  Принципы
+
+    P1. SPEC-first: каждый виджет - REQ/AC + матрица + тесты.
+    P2. Совместимость: те же аргументы/коды/формат результата, где dialog
+        это документирует; отличия - явно в SPEC.
+    P3. Автоматизация: unit/UI/PTY + матрица против системного dialog;
+        ручное - только реальный терминал/эстетика с протоколом.
+    P4. Один виджет = один этап; не смешивать с рефакторингом.
+
+3.  Фазы
+
+    P0. Матрица и harness (0.0.2):
+        - `doc/ai/PARITY-MATRIX.txt` (виджет x статус x тест);
+        - `tests/matrix-dialog.sh` против системного dialog;
+        - тесты текущих виджетов; покрытие/гейты.
+    P1. Формы: form, mixedform, passwordform (аргументы/поля/типы).
+    P2. Простые read-only: textbox, tailbox, tailboxbg, programbox,
+        progressbox, pause.
+    P3. Выбор/ввод: buildlist, inputmenu, treeview, rangebox, timebox.
+    P4. Файлы/календарь: fselect, dselect, editbox, calendar.
+    P5. Прогресс/мульти: mixedgauge, prgbox; полировка/паритет.
+    P6. Релиз 0.1.0 (полный паритет), обновление README/man/SPEC.
+
+4.  Матрица (стартовая)
+
+    Виджет | Статус | Тест | Примечание
+    -------|--------|------|-----------
+    menu/checklist/radiolist | есть | UI/PTY/matrix | -
+    inputbox/password | есть | UI/PTY/matrix | -
+    yesno/msgbox/infobox | есть | UI/PTY/matrix | -
+    gauge | есть | UI/PTY | stdin/канал
+    form/mixedform/passwordform | нет | - | P1
+    textbox/tailbox/tailboxbg | нет | - | P2
+    programbox/progressbox/pause | нет | - | P2
+    buildlist/inputmenu/treeview | нет | - | P3
+    rangebox/timebox/calendar | нет | - | P3/P4
+    fselect/dselect/editbox | нет | - | P4
+    mixedgauge/prgbox | нет | - | P5
+
+5.  Пакеты
+
+    args.go - разбор новых виджетов; cdialog.go - Kind/help;
+    ui.go - отрисовка/ввод; tests - unit/PTY/matrix; SPEC - REQ/AC;
+    doc/ai - матрица/планы; man/README - по мере готовности.
+
+6.  Проверки
+
+    make check; make test-race; make matrix (dialog+tmux); PTY; покрытие
+    не ниже baseline 85% (цель 90%).
+
+7.  Риски
+
+    Разные версии dialog; TUI-вывод не сравнивается побайтно (только
+    результат/коды); терминалы/локали; ручное - протокол.
+
+8.  Журнал
+
+    2026-12-12: план создан; P0 (матрица/harness) выполнен, release 0.0.2.
+    P1-P5 — следующие релизы (0.1.0 — полный паритет).

@@ -1,0 +1,36 @@
+cdialog                                 МАТРИЦА ПАРИТЕТА dialog(1)
+doc/ai/PARITY-MATRIX.txt                 Дата: 2026.12.12
+Статус: действует
+
+    Виджет | Аргументы | Реализовано | Тест | Отличия/заметки
+    -------|-----------|-------------|------|-----------------
+    --menu | text h w mh tag desc... | да | UI/PTY/matrix | -
+    --checklist | ... tag item on/off | да | UI/PTY/matrix | separate-output
+    --radiolist | ... | да | UI/PTY/matrix | один выбор
+    --inputbox | text h w [init] | да | UI/PTY/matrix | -
+    --passwordbox | text h w [init] | да | UI/PTY | insecure
+    --yesno | text h w | да | UI/PTY/matrix | defaultno
+    --msgbox | text h w | да | UI/PTY/matrix | прокрутка
+    --infobox | text h w | да | UI/PTY | без ожидания
+    --gauge | text h w [pct] | да | UI/PTY | stdin/канал
+    --form | text h w fh label y x item y x flen ilen... | нет | - | P1
+    --mixedform | ... + itype | нет | - | P1
+    --passwordform | ... | нет | - | P1
+    --textbox | file h w | нет | - | P2
+    --tailbox/--tailboxbg | file h w | нет | - | P2
+    --programbox/--progressbox | text h w | нет | - | P2
+    --pause | text h w sec | нет | - | P2
+    --buildlist | text h w lh tag item status... | нет | - | P3
+    --inputmenu | text h w mh tag item... | нет | - | P3
+    --treeview | ... depth | нет | - | P3
+    --rangebox | text h w min max def | нет | - | P3
+    --timebox | text h w hh mm ss | нет | - | P3
+    --calendar | text h w day month year | нет | - | P4
+    --fselect | path h w | нет | - | P4
+    --dselect | dir h w | нет | - | P4
+    --editbox | file h w | нет | - | P4
+    --mixedgauge | text h w pct tag item... | нет | - | P5
+    --prgbox | text cmd h w | нет | - | P5
+
+    Легенда: да - реализовано и покрыто; нет - запланировано.
+    Полный паритет - цель 0.1.0; 0.0.2 - фундамент (матрица/harness/тесты).
