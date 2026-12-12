@@ -47,6 +47,15 @@ cdialog                                     СПЕЦИФИКАЦИЯ ТРЕБО�
      --textbox    ФАЙЛ ВЫСОТА ШИРИНА
      --tailbox    ФАЙЛ ВЫСОТА ШИРИНА (--tailboxbg - фон)
      --pause      ТЕКСТ ВЫСОТА ШИРИНА СЕКУНД
+     --rangebox   ТЕКСТ H W MIN MAX DEFAULT
+     --timebox    ТЕКСТ H W HH MM SS
+     --calendar   ТЕКСТ H W DAY MONTH YEAR
+     --fselect    PATH H W; --dselect DIR H W; --editbox FILE H W
+     --buildlist  ТЕКСТ H W LH TAG ITEM STATUS [...]
+     --inputmenu  ТЕКСТ H W MH TAG ITEM [...]
+     --treeview   ТЕКСТ H W LH TAG ITEM STATUS DEPTH [...]
+     --mixedgauge ТЕКСТ H W PERCENT TAG ITEM [...]
+     --programbox/--progressbox ТЕКСТ H W; --prgbox ТЕКСТ CMD H W
      --yesno      ТЕКСТ ВЫСОТА ШИРИНА
      --msgbox     ТЕКСТ ВЫСОТА ШИРИНА
      --infobox    ТЕКСТ ВЫСОТА ШИРИНА
@@ -140,6 +149,10 @@ cdialog                                     СПЕЦИФИКАЦИЯ ТРЕБО�
 4.11. --textbox/--tailbox: файл с прокруткой (Up/Down/PgUp/PgDn/Home/
      End), Enter/Esc; ошибка чтения - 255. --pause: текст и таймер;
      Enter/Esc раньше, Ctrl+C - 130; по истечении - 0.
+4.12. rangebox/timebox/calendar: значение/дата, стрелки/PgUp/PgDn/Home/
+     End, Enter; результат - число/HH:MM:SS/DD/MM/YYYY. fselect/dselect/
+     editbox/buildlist/inputmenu/treeview/mixedgauge/programbox/
+     progressbox/prgbox - базовое поведение; нюансы - PARITY-MATRIX.
 4.10. Ctrl+C в любом виджете возвращает 130. Esc отменяет только текущий
       виджет и возвращает 255.
 
@@ -262,6 +275,8 @@ cdialog                                     СПЕЦИФИКАЦИЯ ТРЕБО�
     типы/навигация/результат по §2.2, §4.9a.
     REQ-UI-006 (MUST) textbox/tailbox/pause - файл/таймер/прокрутка/
     коды по §2.2, §4.11.
+    REQ-UI-007 (MUST) rangebox/timebox/calendar/select/list/gauge/box -
+    аргументы/результат/коды по §2.2, §4.12; отличия - PARITY-MATRIX.
     REQ-API-001 (MUST) Parse/Run/Execute/Progress/ошибки - по §5.
     REQ-API-002 (MUST) API без глобального состояния, кроме Version.
     REQ-QA-001 (MUST) Тесты/race/gofmt/vet; дефект - регресс.

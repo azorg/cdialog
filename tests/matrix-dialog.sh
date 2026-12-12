@@ -82,6 +82,12 @@ case_run passwordform abc Enter -- --stdout --passwordform "f" 0 0 3 "A:" 1 1 ""
 printf 'one\ntwo\nthree\n' > "$TMP/text.txt"
 case_run textbox Enter -- --stdout --textbox "$TMP/text.txt" 0 0
 case_run pause Enter -- --stdout --pause "wait" 0 0 1
+case_run range Enter -- --stdout --rangebox "r" 0 0 0 10 5
+case_run time Enter -- --stdout --timebox "t" 0 0 1 2 3
+case_run calendar Enter -- --stdout --calendar "c" 0 0 1 1 2026
+case_run fselect Enter -- --stdout --fselect "/tmp/tb.txt" 0 0
+case_run dselect Enter -- --stdout --dselect "/tmp" 0 0
+case_run prgbox Enter -- --stdout --prgbox "p" "printf hi" 0 0
 
 # Регресс no-tty (bugs/0002) - отдельный сценарий.
 if [ -x bin/cdialog ]; then

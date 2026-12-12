@@ -31,3 +31,11 @@ REQ-UI-004 | ui_extra_test.go:Test_UI_YesNo_ExtraButton | -
 REQ-UI-006 | boxes_test.go:Test_UI_Pause_AutoAndKeys | -
 REQ-UI-006 | boxes_test.go:Test_UI_Textbox_MissingFile | -
 REQ-UI-006 | boxes_test.go:Test_UI_Textbox_Scroll | -
+REQ-UI-006 | misc_test.go:Test_UI_Calendar | -
+REQ-UI-006 | misc_test.go:Test_UI_EditBox | -
+REQ-UI-006 | misc_test.go:Test_UI_FileSelect | -
+REQ-UI-006 | misc_test.go:Test_UI_MixedGauge | -
+REQ-UI-006 | misc_test.go:Test_UI_PrgBox | -
+REQ-UI-006 | misc_test.go:Test_UI_ProgramBox | -
+REQ-UI-006 | misc_test.go:Test_UI_RangeBox | -
+REQ-UI-006 | misc_test.go:Test_UI_TimeBox | -

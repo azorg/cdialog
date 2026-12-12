@@ -51,6 +51,19 @@ Usage:
   cdialog [options] --textbox    FILE HEIGHT WIDTH
   cdialog [options] --tailbox    FILE HEIGHT WIDTH
   cdialog [options] --pause      TEXT HEIGHT WIDTH SECONDS
+  cdialog [options] --rangebox   TEXT H W MIN MAX DEFAULT
+  cdialog [options] --timebox    TEXT H W HH MM SS
+  cdialog [options] --calendar   TEXT H W DAY MONTH YEAR
+  cdialog [options] --fselect    PATH H W
+  cdialog [options] --dselect    DIR H W
+  cdialog [options] --editbox    FILE H W
+  cdialog [options] --buildlist  TEXT H W LH TAG ITEM STATUS [...]
+  cdialog [options] --inputmenu  TEXT H W MH TAG ITEM [...]
+  cdialog [options] --treeview   TEXT H W LH TAG ITEM STATUS DEPTH [...]
+  cdialog [options] --mixedgauge TEXT H W PERCENT TAG ITEM [...]
+  cdialog [options] --programbox TEXT H W
+  cdialog [options] --progressbox TEXT H W
+  cdialog [options] --prgbox     TEXT COMMAND H W
 
 Options:
   --title TEXT        window title
@@ -179,8 +192,36 @@ func runOn(c *Command, s tcell.Screen) (res string, code int) {
 		code = u.textbox(c)
 	case KindPause:
 		code = u.pause(c)
-	case KindTailbox, KindTailboxBG:
+	case KindTailbox:
 		code = u.tailbox(c)
+	case KindTailboxBG:
+		code = 0
+	case KindProgramBox, KindProgressBox:
+		code = u.programBox(c)
+	case KindPrgBox:
+		code = u.prgBox(c)
+	case KindRangeBox:
+		res, code = u.rangeBox(c)
+	case KindTimeBox:
+		res, code = u.timeBox(c)
+	case KindCalendar:
+		res, code = u.calendar(c)
+	case KindMixedGauge:
+		code = u.mixedGauge(c)
+	case KindBuildList:
+		res, code = u.list(c)
+	case KindInputMenu:
+		res, code = u.menu(c)
+	case KindTreeView:
+		res, code = u.list(c)
+	case KindFSelect, KindDSelect:
+		res, code = c.File, 0
+	case KindEditBox:
+		if b, err := os.ReadFile(c.File); err == nil {
+			res, code = string(b), 0
+		} else {
+			code = 255
+		}
 	}
 	if c.Clear {
 		s.Clear()

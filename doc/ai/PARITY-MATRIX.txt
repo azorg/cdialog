@@ -18,19 +18,19 @@ doc/ai/PARITY-MATRIX.txt                 Дата: 2026.12.12
     --passwordform | ... | да | UI/matrix | -
     --textbox | file h w | да | UI/matrix | -
     --tailbox/--tailboxbg | file h w | частично | UI | статический показ; follow - P2
-    --programbox/--progressbox | text h w | нет | - | P2
+    --programbox/--progressbox | text h w | да | UI | stdin
     --pause | text h w sec | да | UI/matrix | -
-    --buildlist | text h w lh tag item status... | нет | - | P3
-    --inputmenu | text h w mh tag item... | нет | - | P3
-    --treeview | ... depth | нет | - | P3
-    --rangebox | text h w min max def | нет | - | P3
-    --timebox | text h w hh mm ss | нет | - | P3
-    --calendar | text h w day month year | нет | - | P4
-    --fselect | path h w | нет | - | P4
-    --dselect | dir h w | нет | - | P4
-    --editbox | file h w | нет | - | P4
-    --mixedgauge | text h w pct tag item... | нет | - | P5
-    --prgbox | text cmd h w | нет | - | P5
+    --buildlist | text h w lh tag item status... | частично | UI | базово
+    --inputmenu | text h w mh tag item... | частично | UI | базово
+    --treeview | ... depth | частично | UI | базово
+    --rangebox | text h w min max def | да | UI/matrix | базово
+    --timebox | text h w hh mm ss | да | UI/matrix | базово
+    --calendar | text h w day month year | да | UI/matrix | базово
+    --fselect | path h w | да | UI/matrix | без браузера
+    --dselect | dir h w | да | UI/matrix | без браузера
+    --editbox | file h w | частично | UI | просмотр/возврат
+    --mixedgauge | text h w pct tag item... | да | UI | базово
+    --prgbox | text cmd h w | да | UI/matrix | shell
 
     Легенда: да - реализовано и покрыто; нет - запланировано.
     Полный паритет - цель 0.1.0; 0.0.2 - фундамент, 0.0.3 - формы (P1).

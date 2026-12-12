@@ -38,6 +38,17 @@
 | `--textbox` | файл с прокруткой |
 | `--tailbox` / `--tailboxbg` | статический показ файла (follow — P2) |
 | `--pause` | текст и таймер (Enter/Esc раньше) |
+| `--rangebox` | диапазон min..max |
+| `--timebox` | время HH:MM:SS |
+| `--calendar` | дата DD/MM/YYYY |
+| `--fselect` / `--dselect` | выбор файла/каталога (базово) |
+| `--editbox` | файл (базовый просмотр/возврат) |
+| `--buildlist` | список со статусами |
+| `--inputmenu` | меню с редактируемым пунктом |
+| `--treeview` | иерархический список |
+| `--mixedgauge` | шкала с пунктами |
+| `--programbox` / `--progressbox` | вывод stdin |
+| `--prgbox` | вывод команды |
 | `--yesno` | Yes/No (`--defaultno` меняет кнопку по умолчанию) |
 | `--msgbox` | сообщение с OK и прокруткой длинного текста |
 | `--infobox` | информационное окно без ожидания |

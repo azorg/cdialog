@@ -1,6 +1,6 @@
 cdialog                                 СНИМОК КОНТРАКТОВ (СГЕНЕРИРОВАНО)
 doc/SPEC/SPEC-contracts.snapshot        Дата: 2026-12-12
-Ревизия: 6110fa3  Инструмент: go doc -all
+Ревизия: 34decd1  Инструмент: go doc -all
 DO NOT EDIT: scripts/api-snapshot.sh --write.
 
 ================================================================
@@ -80,32 +80,37 @@ func Run(c *Command) (code int)
 TYPES
 
 type Command struct {
-	Kind        Kind
-	Title       string
-	Text        string
-	Height      int
-	Width       int
-	MenuHeight  int
-	Items       []Item
-	Fields      []FormField
-	FormHeight  int
-	File        string
-	Seconds     int
-	Init        string
-	DefaultItem string
-	DefaultNo   bool
-	Stdout      bool
-	Clear       bool
-	Separate    bool
-	Insecure    bool
-	BackTitle   string
-	ExtraButton bool
-	ExtraLabel  string
-	Gauge       int
-	OKLabel     string
-	CancelLabel string
-	Help        bool
-	Version     bool
+	Kind                 Kind
+	Title                string
+	Text                 string
+	Height               int
+	Width                int
+	MenuHeight           int
+	Items                []Item
+	Fields               []FormField
+	FormHeight           int
+	File                 string
+	Cmd                  string
+	Seconds              int
+	Min, Max, Def        int
+	Hour, Minute, Second int
+	Day, Month, Year     int
+	Input                interface{ Read([]byte) (int, error) }
+	Init                 string
+	DefaultItem          string
+	DefaultNo            bool
+	Stdout               bool
+	Clear                bool
+	Separate             bool
+	Insecure             bool
+	BackTitle            string
+	ExtraButton          bool
+	ExtraLabel           string
+	Gauge                int
+	OKLabel              string
+	CancelLabel          string
+	Help                 bool
+	Version              bool
 }
     Command - разобранная команда cdialog.
 
@@ -153,6 +158,19 @@ const (
 	KindTailbox
 	KindTailboxBG
 	KindPause
+	KindProgramBox
+	KindProgressBox
+	KindPrgBox
+	KindRangeBox
+	KindTimeBox
+	KindCalendar
+	KindBuildList
+	KindInputMenu
+	KindTreeView
+	KindEditBox
+	KindFSelect
+	KindDSelect
+	KindMixedGauge
 )
     Виджеты cdialog.
 

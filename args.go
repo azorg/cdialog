@@ -30,6 +30,19 @@ const (
 	KindTailbox
 	KindTailboxBG
 	KindPause
+	KindProgramBox
+	KindProgressBox
+	KindPrgBox
+	KindRangeBox
+	KindTimeBox
+	KindCalendar
+	KindBuildList
+	KindInputMenu
+	KindTreeView
+	KindEditBox
+	KindFSelect
+	KindDSelect
+	KindMixedGauge
 )
 
 // FormField - поле --form/--mixedform/--passwordform.
@@ -55,32 +68,37 @@ type Item struct {
 
 // Command - разобранная команда cdialog.
 type Command struct {
-	Kind        Kind
-	Title       string
-	Text        string
-	Height      int
-	Width       int
-	MenuHeight  int
-	Items       []Item
-	Fields      []FormField
-	FormHeight  int
-	File        string
-	Seconds     int
-	Init        string
-	DefaultItem string
-	DefaultNo   bool
-	Stdout      bool
-	Clear       bool
-	Separate    bool
-	Insecure    bool
-	BackTitle   string
-	ExtraButton bool
-	ExtraLabel  string
-	Gauge       int
-	OKLabel     string
-	CancelLabel string
-	Help        bool
-	Version     bool
+	Kind                 Kind
+	Title                string
+	Text                 string
+	Height               int
+	Width                int
+	MenuHeight           int
+	Items                []Item
+	Fields               []FormField
+	FormHeight           int
+	File                 string
+	Cmd                  string
+	Seconds              int
+	Min, Max, Def        int
+	Hour, Minute, Second int
+	Day, Month, Year     int
+	Input                interface{ Read([]byte) (int, error) }
+	Init                 string
+	DefaultItem          string
+	DefaultNo            bool
+	Stdout               bool
+	Clear                bool
+	Separate             bool
+	Insecure             bool
+	BackTitle            string
+	ExtraButton          bool
+	ExtraLabel           string
+	Gauge                int
+	OKLabel              string
+	CancelLabel          string
+	Help                 bool
+	Version              bool
 }
 
 // Parse разбирает аргументы (без имени программы) в Command.
@@ -183,6 +201,44 @@ func Parse(args []string) (*Command, error) {
 			return parseFileBox(c, args, i, atoi, KindTailboxBG)
 		case "--pause":
 			return parsePause(c, args, i, atoi)
+		case "--programbox":
+			return parse3(c, args, i, KindProgramBox, atoi)
+		case "--progressbox":
+			return parse3(c, args, i, KindProgressBox, atoi)
+		case "--prgbox":
+			return parsePrgBox(c, args, i, atoi)
+		case "--rangebox":
+			return parseRangeBox(c, args, i, atoi)
+		case "--timebox":
+			return parseTimeBox(c, args, i, atoi)
+		case "--calendar":
+			return parseCalendar(c, args, i, atoi)
+		case "--mixedgauge":
+			return parseMixedGauge(c, args, i, atoi)
+		case "--buildlist":
+			_, err := parseList(c, args, i, KindChecklist, atoi)
+			if err == nil {
+				c.Kind = KindBuildList
+			}
+			return c, err
+		case "--inputmenu":
+			_, err := parseMenu(c, args, i, atoi)
+			if err == nil {
+				c.Kind = KindInputMenu
+			}
+			return c, err
+		case "--treeview":
+			_, err := parseList(c, args, i, KindChecklist, atoi)
+			if err == nil {
+				c.Kind = KindTreeView
+			}
+			return c, err
+		case "--editbox":
+			return parseFileBox(c, args, i, atoi, KindEditBox)
+		case "--fselect":
+			return parseFileBox(c, args, i, atoi, KindFSelect)
+		case "--dselect":
+			return parseFileBox(c, args, i, atoi, KindDSelect)
 		case "--form":
 			return parseForm(c, args, i, atoi, 0)
 		case "--mixedform":
@@ -308,6 +364,151 @@ func parseOn(s string) (bool, error) {
 		return false, nil
 	}
 	return false, fmt.Errorf("bad item status %q (on|off)", s)
+}
+
+// parsePrgBox разбирает --prgbox TEXT CMD HEIGHT WIDTH.
+func parsePrgBox(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+	pos := args[i+1:]
+	if len(pos) < 4 {
+		return nil, fmt.Errorf("--prgbox: need TEXT COMMAND HEIGHT WIDTH")
+	}
+	c.Kind = KindPrgBox
+	c.Text, c.Cmd = pos[0], pos[1]
+	h, err := atoi("--prgbox", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--prgbox", pos[3])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width = h, w
+	return c, nil
+}
+
+func parseRangeBox(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+	pos := args[i+1:]
+	if len(pos) < 6 {
+		return nil, fmt.Errorf("--rangebox: need TEXT H W MIN MAX DEFAULT")
+	}
+	c.Kind = KindRangeBox
+	c.Text = pos[0]
+	h, err := atoi("--rangebox", pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--rangebox", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	mn, err := atoi("--rangebox", pos[3])
+	if err != nil {
+		return nil, err
+	}
+	mx, err := atoi("--rangebox", pos[4])
+	if err != nil {
+		return nil, err
+	}
+	df, err := atoi("--rangebox", pos[5])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.Min, c.Max, c.Def = h, w, mn, mx, df
+	return c, nil
+}
+
+func parseTimeBox(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+	pos := args[i+1:]
+	if len(pos) < 6 {
+		return nil, fmt.Errorf("--timebox: need TEXT H W HH MM SS")
+	}
+	c.Kind = KindTimeBox
+	c.Text = pos[0]
+	h, err := atoi("--timebox", pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--timebox", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	hh, err := atoi("--timebox", pos[3])
+	if err != nil {
+		return nil, err
+	}
+	mm, err := atoi("--timebox", pos[4])
+	if err != nil {
+		return nil, err
+	}
+	ss, err := atoi("--timebox", pos[5])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.Hour, c.Minute, c.Second = h, w, hh, mm, ss
+	return c, nil
+}
+
+func parseCalendar(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+	pos := args[i+1:]
+	if len(pos) < 5 {
+		return nil, fmt.Errorf("--calendar: need TEXT H W DAY MONTH YEAR")
+	}
+	c.Kind = KindCalendar
+	c.Text = pos[0]
+	h, err := atoi("--calendar", pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--calendar", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	d, err := atoi("--calendar", pos[3])
+	if err != nil {
+		return nil, err
+	}
+	m, err := atoi("--calendar", pos[4])
+	if err != nil {
+		return nil, err
+	}
+	y, err := atoi("--calendar", pos[5])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.Day, c.Month, c.Year = h, w, d, m, y
+	return c, nil
+}
+
+func parseMixedGauge(c *Command, args []string, i int,
+	atoi func(string, string) (int, error)) (*Command, error) {
+	pos := args[i+1:]
+	if len(pos) < 4 {
+		return nil, fmt.Errorf("--mixedgauge: need TEXT H W PERCENT")
+	}
+	c.Kind = KindMixedGauge
+	c.Text = pos[0]
+	h, err := atoi("--mixedgauge", pos[1])
+	if err != nil {
+		return nil, err
+	}
+	w, err := atoi("--mixedgauge", pos[2])
+	if err != nil {
+		return nil, err
+	}
+	p, err := atoi("--mixedgauge", pos[3])
+	if err != nil {
+		return nil, err
+	}
+	c.Height, c.Width, c.Gauge = h, w, p
+	rest := pos[4:]
+	for j := 0; j+1 < len(rest); j += 2 {
+		c.Items = append(c.Items, Item{Tag: rest[j], Desc: rest[j+1]})
+	}
+	return c, nil
 }
 
 // parseFileBox разбирает --textbox/--tailbox/--tailboxbg FILE H W.
