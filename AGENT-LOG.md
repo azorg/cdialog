@@ -3,6 +3,15 @@
 Ведётся агентом по каждому законченному изменению; не нормативный. До 2026-12-13 файл назывался `ChangeLog.ai` (ai-rnd D-16, playbook E); записи и порядок не менялись.
 
 
+## 2026.12.13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+- ПЕРЕВЕДЕНО (ai-rnd D-20): README пакетов из go doc — README.md
+  (ai-rnd/tools/godocmd), README.txt (go doc -all). Созданы
+  `cmd/cdialog/README.md` и `README.txt`; корневой README рукописный —
+  исключён в `godocmd.conf` (`.: skip`).
+- Makefile: цели `readme`/`readme-check`, `readme-check` входит в
+  `make check`; AGENTS и doc/CODING-STANDARD §9 — правило.
+
 ## 2026.12.12 [Сб] (модель AI-ассистент, pi) <AI/pi>
 
 - ВЫПУСК 0.0.2: паритет с dialog — P0 матрица/harness, тесты.

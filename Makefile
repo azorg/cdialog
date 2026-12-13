@@ -28,7 +28,7 @@ COVER_FILE := test-cover.out
 COVER_HTML := test-cover.html
 
 .PHONY: all build run demo test test-race cover vet fmt simplify fmt-check \
-	check ci install uninstall clean help
+	check ci install uninstall clean help readme readme-check
 
 help:
 	@echo "cdialog $(VERSION_STR) - targets:"
@@ -42,7 +42,7 @@ help:
 	@echo "  make vet             - go vet ./..."
 	@echo "  make fmt simplify    - rewrite formatting"
 	@echo "  make fmt-check       - fail if gofmt -s is needed"
-	@echo "  make check           - fmt-check + vet + test"
+	@echo "  make check           - fmt-check + vet + test + readme-check"
 	@echo "  make ci              - check + build + test-race (as in CI)"
 	@echo "  make install         - install binary and man page into PREFIX"
 	@echo "  make uninstall       - remove installed files"
@@ -88,7 +88,7 @@ fmt-check:
 		echo "gofmt -s is needed:" >&2; echo "$$out" >&2; exit 1; \
 	fi
 
-check: fmt-check vet test api-check trace-check no-tty docs-check
+check: fmt-check vet test api-check trace-check no-tty docs-check readme-check
 
 api-check:
 	@bash scripts/api-snapshot.sh
@@ -116,6 +116,22 @@ matrix-verbose:
 
 docs:
 	@bash scripts/build-docs.sh --formats txt,odt,pdf --book
+
+# README пакетов из go doc (REGULATION §2.8): README.md — godocmd,
+# README.txt — go doc -all. Исключения (рукописный корень) — godocmd.conf.
+AI_RND  ?= $(HOME)/work/ai-rnd
+GODOCMD ?= $(AI_RND)/bin/godocmd
+READMES ?= $(AI_RND)/tools/readme-txt.sh
+
+readme:
+	@test -x "$(GODOCMD)" || { echo "no $(GODOCMD): make -C $(AI_RND) godocmd"; exit 1; }
+	@$(GODOCMD) -all -outdir . -links relative
+	@bash "$(READMES)" .
+
+readme-check:
+	@test -x "$(GODOCMD)" || { echo "no $(GODOCMD): make -C $(AI_RND) godocmd"; exit 1; }
+	@$(GODOCMD) -all -outdir . -links relative -check
+	@bash "$(READMES)" --check .
 
 ci: check build test-race
 
