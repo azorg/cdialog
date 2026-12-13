@@ -88,7 +88,11 @@ fmt-check:
 		echo "gofmt -s is needed:" >&2; echo "$$out" >&2; exit 1; \
 	fi
 
-check: fmt-check vet test api-check trace-check no-tty docs-check readme-check
+check: fmt-check vet test api-check trace-check no-tty docs-check readme-check check-external
+
+# Реестр внешних модулей (REGULATION §2.10).
+check-external:
+	@./scripts/check-external.sh
 
 api-check:
 	@bash scripts/api-snapshot.sh
