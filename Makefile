@@ -137,3 +137,13 @@ uninstall:
 clean:
 	rm -rf $(OUTDIR)
 	rm -f $(COVER_FILE) $(COVER_HTML)
+
+MSG ?= chore(auto): автоматические/механические правки
+
+commit-local:
+	git add -A
+	git commit -m "$(MSG)"
+
+commit: commit-local
+	git push
+
