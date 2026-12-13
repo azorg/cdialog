@@ -125,8 +125,8 @@ install: build
 	install -d $(DESTDIR)$(PREFIX)/share/man/man1
 	install -m 0644 doc/man/cdialog.1 $(DESTDIR)$(PREFIX)/share/man/man1/cdialog.1
 	install -d $(DESTDIR)$(PREFIX)/share/doc/cdialog/licenses
-	install -m 0644 README.md SPEC.txt $(DESTDIR)$(PREFIX)/share/doc/cdialog/
-	install -m 0644 doc/CODING-STANDARD.txt $(DESTDIR)$(PREFIX)/share/doc/cdialog/
+	install -m 0644 README.md doc/SPEC/SPEC.md $(DESTDIR)$(PREFIX)/share/doc/cdialog/
+	install -m 0644 doc/CODING-STANDARD.md $(DESTDIR)$(PREFIX)/share/doc/cdialog/
 	install -m 0644 doc/licenses/*.txt $(DESTDIR)$(PREFIX)/share/doc/cdialog/licenses/
 
 uninstall:

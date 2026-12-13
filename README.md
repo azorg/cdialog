@@ -158,7 +158,7 @@ code, err := cdialog.Progress(ctx, &cdialog.Command{
 ```
 .                    пакет cdialog: разбор CLI, виджеты, Execute, Progress
 cmd/cdialog/         приложение cdialog (единственный бинарник)
-doc/CODING-STANDARD.txt  обязательный кодинг-стандарт
+doc/CODING-STANDARD.md  обязательный кодинг-стандарт
 doc/ai/              служебные документы AI: структура, состояние, планы, баги
 doc/licenses/        лицензии сторонних компонентов
 doc/man/cdialog.1    man-страница
@@ -171,7 +171,7 @@ tests/cdialog-demo.sh  интерактивная демонстрация вс�
 аргументам, кодам возврата и результату. Сейчас реализованы меню, списки,
 ввод, подтверждения, сообщения, шкала и формы (`--form`,
 `--mixedform`, `--passwordform`); отсутствующие виджеты перечислены в
-`doc/ai/PARITY-MATRIX.txt` и плане `0002` (цель — 0.1.0). Неизвестные
+`doc/ai/PARITY-MATRIX.md` и плане `0002` (цель — 0.1.0). Неизвестные
 длинные опции пропускаются для совместимости со скриптами; неизвестный
 виджет — ошибка разбора (код 2).
 
@@ -179,15 +179,15 @@ tests/cdialog-demo.sh  интерактивная демонстрация вс�
 
 | Документ | Что внутри |
 |---|---|
-| [`doc/SPEC/SPEC.txt`](doc/SPEC/SPEC.txt) | требования и контракт (source of truth) |
+| [`doc/SPEC/SPEC.md`](doc/SPEC/SPEC.md) | требования и контракт (source of truth) |
 | [`AGENTS.md`](AGENTS.md) | правила работы AI-агентов |
-| [`doc/CODING-STANDARD.txt`](doc/CODING-STANDARD.txt) | стандарт кода |
-| [`doc/ai/STRUCTURE.txt`](doc/ai/STRUCTURE.txt) | карта файлов и каталогов |
-| [`doc/ai/STATE.txt`](doc/ai/STATE.txt) | текущее состояние работ |
-| [`doc/ai/PARITY-MATRIX.txt`](doc/ai/PARITY-MATRIX.txt) | матрица паритета с dialog |
+| [`doc/CODING-STANDARD.md`](doc/CODING-STANDARD.md) | стандарт кода |
+| [`doc/ai/STRUCTURE.md`](doc/ai/STRUCTURE.md) | карта файлов и каталогов |
+| [`doc/ai/STATE.md`](doc/ai/STATE.md) | текущее состояние работ |
+| [`doc/ai/PARITY-MATRIX.md`](doc/ai/PARITY-MATRIX.md) | матрица паритета с dialog |
 | [`doc/ai/plans/`](doc/ai/plans/) | планы развития |
 | [`doc/man/cdialog.1`](doc/man/cdialog.1) | man-страница |
-| `ChangeLog.ai` | история AI-сессий |
+| `AGENT-LOG.md` | история AI-сессий |
 
 ## Статус
 

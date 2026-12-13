@@ -1,6 +1,6 @@
 # PLAN — направления и этапы (не список задач)
 
-> Конкретные задачи — TODO.txt; реестр планов — doc/ai/plans/PLANS-STATUS.
+> Конкретные задачи — TODO.md; реестр планов — doc/ai/plans/PLANS-STATUS.
 
 ## Сейчас
 
@@ -21,4 +21,4 @@
 
 ## Ссылки
 
-TODO.txt, doc/ai/STATE.txt, doc/SPEC/SPEC.txt.
+TODO.md, doc/ai/STATE.md, doc/SPEC/SPEC.md.

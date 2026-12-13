@@ -1,7 +1,7 @@
 # cdialog {{VERSION}}
 
 Краткое руководство: CLI, виджеты, коды возврата. Полная спецификация -
-`doc/SPEC/SPEC.txt`, man - `doc/man/cdialog.1`.
+`doc/SPEC/SPEC.md`, man - `doc/man/cdialog.1`.
 
 ## Установка
 

@@ -1,0 +1,27 @@
+# cdialog — СПЕЦИФИКАЦИЯ: ДЕРЕВО ДОКУМЕНТОВ
+
+| Поле | Значение |
+|---|---|
+| doc/SPEC/SPEC-N-doc-tree.txt | Дата: 2026.12.12 |
+| Автор: AI-ассистент (пилот ai-rnd) | Статус: действует |
+
+## 1. Канон
+
+```
+    doc/SPEC/SPEC.md      нормативное ядро
+    doc/SPEC/IDEA.md      замысел (информативный)
+    doc/SPEC/SPEC-A..U     приложения (A-G, H, I, J, N, O, R, S, U)
+    doc/SPEC/README.md    индекс/правила
+```
+
+## 2. Рабочие
+
+doc/ai/{plans,bugs,audit,debt,quality,index,STATE.txt}; AGENT-LOG.md; AGENTS.md; doc/CODING-STANDARD.md; README.md; VERSION.txt.
+
+## 3. Эксплуатация
+
+doc/man/cdialog.1; manual/README; tests/.
+
+## 4. Статусы
+
+действует/черновик/в работе/выполнено/отклонено/DEPRECATED. История не сокращается; генерируемое не правится.
