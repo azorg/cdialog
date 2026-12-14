@@ -3,6 +3,26 @@
 set -uo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); cd "$ROOT" || exit 2
 OUT=${TRACE_OUT:-doc/ai/index/TRACE.txt}
+check_coverage() {
+    python3 - "$ROOT" <<'PY'
+import re, sys
+root = sys.argv[1]
+def ids(path):
+    try:
+        text = open(path, encoding="utf-8").read()
+    except OSError:
+        return set()
+    return set(re.findall(r"\b(?:REQ-[A-Z]+-[0-9]{3}|INV-[0-9]{3})\b", text))
+spec = ids(root + "/doc/SPEC/SPEC.md")
+trace = ids(root + "/doc/ai/index/TRACE.txt")
+missing = sorted(spec - trace)
+if missing:
+    print("trace: uncovered requirements: " + ", ".join(missing), file=sys.stderr)
+    sys.exit(1)
+print("trace-coverage: OK (%d ids)" % len(spec))
+PY
+}
+
 gen() { python3 - "$ROOT" <<'PY'
 import glob, os, re, sys
 root=sys.argv[1]; rows=[]
@@ -24,7 +44,7 @@ print(); print('Требование | Тест | Происхождение'); 
 for tid,test,org in sorted(set(rows)): print(f'{tid} | {test} | {org or "-"}')
 PY
 }
-if [ "${1:-}" = "--write" ]; then gen > "$OUT.tmp" && mv "$OUT.tmp" "$OUT"; echo "trace: written $OUT"; exit 0; fi
+if [ "${1:-}" = "--write" ]; then gen > "$OUT.tmp" && mv "$OUT.tmp" "$OUT"; echo "trace: written $OUT"; check_coverage; exit $?; fi
 [ -f "$OUT" ] || { echo "trace: missing $OUT" >&2; exit 2; }
 gen > "$OUT.tmp"; diff -u "$OUT" "$OUT.tmp" >/tmp/trace.diff || { echo "trace: stale; run --write" >&2; sed -n '1,60p' /tmp/trace.diff >&2; rm -f "$OUT.tmp"; exit 1; }
-rm -f "$OUT.tmp"; echo "trace-check: ok"
+rm -f "$OUT.tmp"; echo "trace-check: ok"; check_coverage

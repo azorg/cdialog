@@ -1,9 +1,10 @@
 cdialog                                 BASELINE ПОКРЫТИЯ
-doc/ai/quality/COVERAGE-BASELINE.txt     Дата: 2026.12.12
+doc/ai/quality/COVERAGE-BASELINE.txt     Дата: 2026.12.14
 Статус: действует
 
-    Версия: 0.1.0; ревизия: см. git.
-    Команда: go test -cover ./...
-    Покрытие: 85.0% (root, go test -cover; 2026.12.12).
+    Версия: 0.2.0; ревизия: см. git.
+    Команда: go test -coverprofile=... .; go tool cover -func
+    Покрытие: 90.0% (root, 2026.12.14).
+    Гейт: make coverage-check (>=90.0%) в CI.
     Правило: покрытие не ухудшается без задачи с ID; цифра - не цель
     вместо поведения.

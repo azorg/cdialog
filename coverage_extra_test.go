@@ -57,12 +57,12 @@ func Test_Run_Version(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("Run(version) code = %d, want 0", code)
 	}
-	if !strings.Contains(out, "cdialog ") {
+	if !strings.Contains(out, "Version: ") {
 		t.Fatalf("version output = %q", out)
 	}
 }
 
-// spec: REQ-CLI-003
+// spec: REQ-CLI-003, INV-003
 func Test_Run_DumbTERM_Extra(t *testing.T) {
 	t.Setenv("TERM", "dumb")
 	var code int

@@ -13,6 +13,8 @@
 | go | 1.27 | да | go version | FAIL |
 | gcc | 10 | optional | gcc --version | SKIP (race/cgo не нужен) |
 | pandoc | 2 | optional | pandoc --version | SKIP (документы) |
+| tmux | 3 | optional | tmux -V | SKIP (матрица/снимки) |
+| soffice | 7 | optional | soffice --version | SKIP (PNG/PDF) |
 | tcell | - | да (модуль) | go list | FAIL |
 | man | - | optional | man --version | SKIP |
 

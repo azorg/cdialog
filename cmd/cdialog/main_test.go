@@ -41,7 +41,7 @@ func runMain(t *testing.T, args ...string) (string, int) {
 
 func Test_Main_NoArgs(t *testing.T) {
 	out, code := runMain(t)
-	if code != 2 || !strings.Contains(out, "specify a widget") {
+	if code != 0 || !strings.Contains(out, "Usage:") {
 		t.Fatalf("no args: code=%d out=%q", code, out)
 	}
 }
@@ -52,14 +52,14 @@ func Test_Main_HelpVersion(t *testing.T) {
 		t.Fatalf("--help: code=%d out=%q", code, out)
 	}
 	out, code = runMain(t, "--version")
-	if code != 0 || !strings.Contains(out, "cdialog ") {
+	if code != 0 || !strings.Contains(out, "Version: ") {
 		t.Fatalf("--version: code=%d out=%q", code, out)
 	}
 }
 
 func Test_Main_BadArgs(t *testing.T) {
 	out, code := runMain(t, "--no-such-widget")
-	if code != 2 || !strings.Contains(out, "cdialog:") {
+	if code != 255 || !strings.Contains(out, "cdialog:") {
 		t.Fatalf("bad args: code=%d out=%q", code, out)
 	}
 }

@@ -28,6 +28,7 @@ func Test_Parse_Form(t *testing.T) {
 }
 
 // spec: REQ-UI-004
+// spec: REQ-UI-005
 func Test_UI_Form_TextAndTab(t *testing.T) {
 	c, err := Parse([]string{"--stdout", "--form", "f", "0", "0", "3",
 		"A:", "1", "1", "", "1", "10", "10", "10",
@@ -45,7 +46,7 @@ func Test_UI_Form_TextAndTab(t *testing.T) {
 	}
 	evs = append(evs, key(tcell.KeyEnter))
 	res, code := runSim(t, c, evs...)
-	if code != 0 || res != "one\ntwo" {
+	if code != 0 || res != "one\ntwo\n" {
 		t.Fatalf("form = (%q,%d), want (one\\ntwo,0)", res, code)
 	}
 }
@@ -66,7 +67,7 @@ func Test_UI_PasswordForm_HiddenValue(t *testing.T) {
 	}
 	evs = append(evs, key(tcell.KeyEnter))
 	res, code := runSim(t, c, evs...)
-	if code != 0 || res != "abc" {
-		t.Fatalf("passwordform = (%q,%d), want (abc,0)", res, code)
+	if code != 0 || res != "abc\n" {
+		t.Fatalf("passwordform = (%q,%d), want (abc\n,0)", res, code)
 	}
 }

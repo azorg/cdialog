@@ -162,6 +162,7 @@ func joinRows(rows []string) string {
 // Test_Layout_ExplicitSizeIsLowerBound проверяет, что заданный в CLI
 // размер не делает окно меньше содержимого (поле ввода и кнопки
 // помещаются внутрь рамки).
+// spec: INV-001
 func Test_Layout_ExplicitSizeIsLowerBound(t *testing.T) {
 	rows := drawWidget(t, 80, 24, []string{"--extra-button",
 		"--extra-label", "Back", "--inputbox", "Path:", "0", "20",

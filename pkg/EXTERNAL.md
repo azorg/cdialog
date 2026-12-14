@@ -15,8 +15,10 @@
   цвета) для TUI.
 * `github.com/rivo/uniseg` — разбиение текста на графемы (ширина,
   обрезка, выравнивание).
+* `golang.org/x/term` — размер терминала для `--print-maxsize`
+  (чистый Go, без CGO).
 
-Косвенные (`encoding`, `go-colorful`, `x/sys`, `x/term`) фиксируются
+Косвенные (`encoding`, `go-colorful`, `x/sys`, `x/text`) фиксируются
 `go.mod`; версии единственные, дублей нет.
 
 ## 2. Локальные пакеты

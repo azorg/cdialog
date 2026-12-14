@@ -66,7 +66,7 @@ func Test_UI_Menu_TabCycle(t *testing.T) {
 		"a", "one", "b", "two"})
 	// список -> OK -> Cancel -> список; затем выбор второго пункта.
 	res, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyTab),
-		key(tcell.KeyTab), key(tcell.KeyDown), key(tcell.KeyEnter))
+		key(tcell.KeyDown), key(tcell.KeyEnter))
 	if code != 0 || res != "b" {
 		t.Fatalf("menu tab cycle = (%q,%d), want (b,0)", res, code)
 	}
@@ -74,7 +74,7 @@ func Test_UI_Menu_TabCycle(t *testing.T) {
 	c, _ = Parse([]string{"--stdout", "--menu", "pick", "10", "40", "2",
 		"a", "one", "b", "two"})
 	res, code = runSim(t, c, key(tcell.KeyBacktab), key(tcell.KeyBacktab),
-		key(tcell.KeyBacktab), key(tcell.KeyDown), key(tcell.KeyEnter))
+		key(tcell.KeyDown), key(tcell.KeyEnter))
 	if code != 0 || res != "b" {
 		t.Fatalf("menu backtab cycle = (%q,%d), want (b,0)", res, code)
 	}
@@ -85,8 +85,7 @@ func Test_UI_Checklist_TabCycle(t *testing.T) {
 		"2", "a", "one", "off", "b", "two", "off"})
 	// список -> OK -> Cancel -> список; пробел отмечает b, Enter - результат.
 	res, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyTab),
-		key(tcell.KeyTab), key(tcell.KeyDown), runeKey(' '),
-		key(tcell.KeyEnter))
+		key(tcell.KeyDown), runeKey(' '), key(tcell.KeyEnter))
 	if code != 0 || res != "b" {
 		t.Fatalf("checklist tab cycle = (%q,%d), want (b,0)", res, code)
 	}
@@ -94,7 +93,7 @@ func Test_UI_Checklist_TabCycle(t *testing.T) {
 
 func Test_UI_Menu_Cancel(t *testing.T) {
 	c, _ := Parse([]string{"--menu", "pick", "10", "40", "2", "a", "one", "b", "two"})
-	_, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyRight), key(tcell.KeyEnter))
+	_, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyEnter))
 	if code != 1 {
 		t.Fatalf("menu cancel code = %d, want 1", code)
 	}
@@ -113,7 +112,7 @@ func Test_UI_InputTabCycle(t *testing.T) {
 	c, _ := Parse([]string{"--stdout", "--inputbox", "name?", "10", "50", "ab"})
 	// Поле -> OK -> Cancel -> поле; далее правка и Enter.
 	res, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyTab),
-		key(tcell.KeyTab), runeKey('c'), key(tcell.KeyEnter))
+		runeKey('c'), key(tcell.KeyEnter))
 	if code != 0 || res != "abc" {
 		t.Fatalf("input tab cycle = (%q,%d), want (abc,0)", res, code)
 	}
@@ -126,8 +125,7 @@ func Test_UI_InputTabCycle(t *testing.T) {
 	// Backtab с последней кнопки возвращает к вводу.
 	c, _ = Parse([]string{"--stdout", "--inputbox", "name?", "10", "50", "ab"})
 	res, code = runSim(t, c, key(tcell.KeyBacktab),
-		key(tcell.KeyBacktab), key(tcell.KeyBacktab),
-		runeKey('c'), key(tcell.KeyEnter))
+		key(tcell.KeyBacktab), runeKey('c'), key(tcell.KeyEnter))
 	if code != 0 || res != "abc" {
 		t.Fatalf("input backtab cycle = (%q,%d), want (abc,0)", res, code)
 	}
@@ -158,7 +156,7 @@ func Test_UI_Msg_Scroll(t *testing.T) {
 	for i := 1; i <= 20; i++ {
 		fmt.Fprintf(&b, "line%02d\n", i)
 	}
-	c, _ := Parse([]string{"--msgbox", b.String(), "10", "40"})
+	c, _ := Parse([]string{"--cr-wrap", "--msgbox", b.String(), "10", "40"})
 	s := tcell.NewSimulationScreen("UTF-8")
 	if err := s.Init(); err != nil {
 		t.Fatal(err)
@@ -206,14 +204,14 @@ func Test_UI_Checklist(t *testing.T) {
 	c, _ = Parse([]string{"--stdout", "--separate-output", "--checklist",
 		"pick", "10", "40", "3", "a", "one", "on", "b", "two", "on"})
 	res, code = runSim(t, c, key(tcell.KeyEnter))
-	if code != 0 || res != "a\nb" {
-		t.Fatalf("checklist separate = (%q,%d), want (a\\nb,0)", res, code)
+	if code != 0 || res != "a\nb\n" {
+		t.Fatalf("checklist separate = (%q,%d), want (a\\nb\\n,0)", res, code)
 	}
 
 	// Enter на кнопке Next должен вернуть выбранные пункты, а не пустоту.
 	c, _ = Parse([]string{"--stdout", "--checklist", "pick", "10", "40", "3",
 		"a", "one", "on", "b", "two", "off"})
-	res, code = runSim(t, c, key(tcell.KeyTab), key(tcell.KeyEnter))
+	res, code = runSim(t, c, key(tcell.KeyEnter))
 	if code != 0 || res != "a" {
 		t.Fatalf("checklist button ok = (%q,%d), want (a,0)", res, code)
 	}
@@ -253,6 +251,7 @@ func Test_UI_Gauge(t *testing.T) {
 
 // Test_UI_CtrlC проверяет, что Ctrl+C прерывает весь сценарий
 // (CodeInterrupt), а Esc остаётся отменой только текущего виджета (255).
+// spec: INV-004
 func Test_UI_CtrlC(t *testing.T) {
 	cases := []struct {
 		name string
@@ -333,41 +332,56 @@ func Test_UI_ExtraButton(t *testing.T) {
 // Test_UI_ArrowButtons проверяет, что стрелки Left/Right перебирают ВСЕ
 // кнопки по порядку (включая среднюю), а не прыгают между крайними.
 func Test_UI_ArrowButtons(t *testing.T) {
-	// Inputbox: Tab -> Back (3), Right -> Cancel (1), Right -> Next (0).
+	// Inputbox: OK -> Extra (3) -> Cancel (1) -> OK (0).
 	c, _ := Parse([]string{"--extra-button", "--inputbox", "name?", "8", "40"})
-	if _, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyRight),
+	if _, code := runSim(t, c, key(tcell.KeyTab),
+		key(tcell.KeyEnter)); code != 3 {
+		t.Fatalf("input tab to Extra = %d, want 3", code)
+	}
+	c, _ = Parse([]string{"--extra-button", "--inputbox", "name?", "8", "40"})
+	if _, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyTab),
 		key(tcell.KeyEnter)); code != 1 {
-		t.Fatalf("input right to Cancel = %d, want 1", code)
+		t.Fatalf("input tab to Cancel = %d, want 1", code)
 	}
 	c, _ = Parse([]string{"--extra-button", "--inputbox", "name?", "8", "40"})
-	if _, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyRight),
-		key(tcell.KeyRight), key(tcell.KeyEnter)); code != 0 {
-		t.Fatalf("input right to Next = %d, want 0", code)
+	if _, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyTab),
+		key(tcell.KeyTab), key(tcell.KeyEnter)); code != 0 {
+		t.Fatalf("input tab to OK = %d, want 0", code)
 	}
-	// Left с первой кнопки уходит на последнюю (Next, код 0).
+	// Backtab с OK уходит на Cancel, затем на Extra.
 	c, _ = Parse([]string{"--extra-button", "--inputbox", "name?", "8", "40"})
-	if _, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyLeft),
-		key(tcell.KeyEnter)); code != 0 {
-		t.Fatalf("input left wrap = %d, want 0", code)
+	if _, code := runSim(t, c, key(tcell.KeyBacktab),
+		key(tcell.KeyEnter)); code != 1 {
+		t.Fatalf("input backtab to Cancel = %d, want 1", code)
+	}
+	c, _ = Parse([]string{"--extra-button", "--inputbox", "name?", "8", "40"})
+	if _, code := runSim(t, c, key(tcell.KeyBacktab), key(tcell.KeyBacktab),
+		key(tcell.KeyEnter)); code != 3 {
+		t.Fatalf("input backtab to Extra = %d, want 3", code)
 	}
 
-	// Menu: Tab -> Back, Right -> Cancel (1), Right -> Next (0).
+	// Menu: OK -> Extra -> Cancel.
 	c, _ = Parse([]string{"--extra-button", "--menu", "pick", "10", "40",
 		"2", "a", "one", "b", "two"})
-	if _, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyRight),
+	if _, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyEnter)); code != 3 {
+		t.Fatalf("menu tab to Extra = %d, want 3", code)
+	}
+	c, _ = Parse([]string{"--extra-button", "--menu", "pick", "10", "40",
+		"2", "a", "one", "b", "two"})
+	if _, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyTab),
 		key(tcell.KeyEnter)); code != 1 {
-		t.Fatalf("menu right to Cancel = %d, want 1", code)
+		t.Fatalf("menu tab to Cancel = %d, want 1", code)
 	}
 
-	// Checklist: аналогично.
+	// Checklist: OK -> Extra -> Cancel.
 	c, _ = Parse([]string{"--extra-button", "--checklist", "pick", "10",
 		"40", "2", "a", "one", "on"})
-	if _, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyRight),
-		key(tcell.KeyEnter)); code != 1 {
-		t.Fatalf("checklist right to Cancel = %d, want 1", code)
+	if _, code := runSim(t, c, key(tcell.KeyTab),
+		key(tcell.KeyEnter)); code != 3 {
+		t.Fatalf("checklist tab to Extra = %d, want 3", code)
 	}
 
-	// Yesno: фокус на Next (0); Left -> Cancel (1), ещё Left -> Back (3).
+	// Yesno: OK -> Extra -> Cancel; Left/Right на кнопках тоже работают.
 	c, _ = Parse([]string{"--extra-button", "--yesno", "ok?", "8", "40"})
 	if _, code := runSim(t, c, key(tcell.KeyLeft),
 		key(tcell.KeyEnter)); code != 1 {
@@ -376,7 +390,7 @@ func Test_UI_ArrowButtons(t *testing.T) {
 	c, _ = Parse([]string{"--extra-button", "--yesno", "ok?", "8", "40"})
 	if _, code := runSim(t, c, key(tcell.KeyLeft), key(tcell.KeyLeft),
 		key(tcell.KeyEnter)); code != 3 {
-		t.Fatalf("yesno left to Back = %d, want 3", code)
+		t.Fatalf("yesno left to Extra = %d, want 3", code)
 	}
 }
 
@@ -393,11 +407,12 @@ func Test_Run_DumbTERM(t *testing.T) {
 // _dlg) читает пустой вывод как отказ и сообщает "неверный пароль".
 // Регресс бага 0028: Tab -> OK -> Enter терял введённый пароль.
 
+// spec: REQ-SEC-001
 func Test_UI_Password_OkButtonKeepsValue(t *testing.T) {
 	c, _ := Parse([]string{"--stdout", "--password", "pw", "8", "40", ""})
 	res, code := runSim(t, c,
 		runeKey('1'), runeKey('2'), runeKey('3'),
-		key(tcell.KeyTab), key(tcell.KeyEnter))
+		key(tcell.KeyEnter))
 	if code != 0 || res != "123" {
 		t.Fatalf("password via OK = (%q,%d), want (\"123\",0)", res, code)
 	}
@@ -407,7 +422,7 @@ func Test_UI_Inputbox_OkButtonKeepsValue(t *testing.T) {
 	c, _ := Parse([]string{"--stdout", "--inputbox", "value?", "8", "40", ""})
 	res, code := runSim(t, c,
 		runeKey('a'), runeKey('b'),
-		key(tcell.KeyTab), key(tcell.KeyEnter))
+		key(tcell.KeyEnter))
 	if code != 0 || res != "ab" {
 		t.Fatalf("inputbox via OK = (%q,%d), want (\"ab\",0)", res, code)
 	}
@@ -429,8 +444,7 @@ func Test_UI_Inputbox_ExtraButtonKeepsValue(t *testing.T) {
 func Test_UI_Menu_OkButtonKeepsSelection(t *testing.T) {
 	c, _ := Parse([]string{"--stdout", "--menu", "pick", "10", "40", "2",
 		"a", "one", "b", "two"})
-	res, code := runSim(t, c,
-		key(tcell.KeyDown), key(tcell.KeyTab), key(tcell.KeyEnter))
+	res, code := runSim(t, c, key(tcell.KeyDown), key(tcell.KeyEnter))
 	if code != 0 || res != "b" {
 		t.Fatalf("menu via OK = (%q,%d), want (b,0)", res, code)
 	}
@@ -441,7 +455,7 @@ func Test_UI_Menu_OkButtonKeepsSelection(t *testing.T) {
 func Test_UI_Checklist_OkButtonKeepsSelection(t *testing.T) {
 	c, _ := Parse([]string{"--stdout", "--checklist", "pick", "10", "40", "1",
 		"a", "one", "off", "b", "two", "on"})
-	res, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyEnter))
+	res, code := runSim(t, c, key(tcell.KeyEnter))
 	if code != 0 || res != "b" {
 		t.Fatalf("checklist via OK = (%q,%d), want (b,0)", res, code)
 	}
@@ -451,8 +465,7 @@ func Test_UI_Checklist_OkButtonKeepsSelection(t *testing.T) {
 func Test_UI_Password_CancelButtonReturnsEmpty(t *testing.T) {
 	c, _ := Parse([]string{"--stdout", "--password", "pw", "8", "40", ""})
 	res, code := runSim(t, c,
-		runeKey('x'), key(tcell.KeyTab), key(tcell.KeyTab),
-		key(tcell.KeyEnter))
+		runeKey('x'), key(tcell.KeyTab), key(tcell.KeyEnter))
 	if code != 1 || res != "" {
 		t.Fatalf("password via Cancel = (%q,%d), want (\"\",1)", res, code)
 	}

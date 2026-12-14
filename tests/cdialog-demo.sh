@@ -57,7 +57,9 @@ rc_text() {
 	case "$1" in
 	0) printf 'OK/Yes' ;;
 	1) printf 'Cancel/No' ;;
+	2) printf 'Help' ;;
 	3) printf 'extra button/Back' ;;
+	5) printf 'timeout' ;;
 	130) printf 'Ctrl+C/interrupted' ;;
 	255) printf 'Esc/no TTY' ;;
 	*) printf 'unexpected' ;;
@@ -199,6 +201,60 @@ demo "narrow window (width 24)" \
 	--extra-button --extra-label "Back" \
 	--inputbox "Path:" 0 24 "/usr/local/bin"
 
+
+# --- Формы --------------------------------------------------------------
+demo "form" \
+	--stdout --title "19. Form" \
+	--form "Install parameters:" 0 0 4 \
+	"Name:" 1 1 "demo" 1 12 20 40 \
+	"Path:" 2 1 "/usr/local" 2 12 20 40
+
+demo "mixedform (hidden/readonly)" \
+	--stdout --title "20. Mixed form" \
+	--mixedform "Account:" 0 0 4 \
+	"Login:" 1 1 "user" 1 12 20 40 0 \
+	"Password:" 2 1 "" 2 12 20 40 1 \
+	"Group:" 3 1 "users" 3 12 20 40 2
+
+demo "passwordform" \
+	--stdout --title "21. Password form" \
+	--passwordform "Secret:" 0 0 3 \
+	"Password:" 1 1 "" 1 12 20 40
+
+# --- Файлы и редактор ---------------------------------------------------
+text_file=$(mktemp "${TMPDIR:-/tmp}/cdialog-demo.XXXXXX")
+printf 'first line\nsecond line\nthird line\n' > "$text_file"
+demo "textbox" --stdout --title "22. Textbox" --textbox "$text_file" 0 0
+demo "editbox" --stdout --title "23. Editbox" --editbox "$text_file" 0 0
+demo "tailbox (follow)" --stdout --title "24. Tailbox" --tailbox "$text_file" 0 0
+demo "fselect" --stdout --title "25. File select" --fselect "$HOME/" 0 0
+demo "dselect" --stdout --title "26. Directory select" --dselect "$HOME" 0 0
+rm -f "$text_file"
+
+# --- Дата, время, диапазон ----------------------------------------------
+demo "calendar" --stdout --title "27. Calendar" --calendar "Select a date:" 0 0
+demo "timebox" --stdout --title "28. Time" --timebox "Select time:" 0 0
+demo "rangebox" --stdout --title "29. Range" --rangebox "Value:" 0 0 0 100 50
+
+# --- Списки со статусами ------------------------------------------------
+demo "buildlist" --stdout --title "30. Build list" \
+	--buildlist "Move items:" 0 0 6 \
+	one "First" on two "Second" off three "Third" off
+demo "treeview" --stdout --title "31. Tree view" \
+	--treeview "Select a node:" 0 0 6 \
+	root "Root" on 0 child1 "Child 1" off 1 child2 "Child 2" off 1
+demo "inputmenu" --stdout --title "32. Input menu" \
+	--inputmenu "Rename an item:" 0 0 3 a "Alpha" b "Beta"
+
+# --- Потоки и таймеры ---------------------------------------------------
+demo "programbox" --stdout --title "33. Program box" \
+	--programbox "Command output:" 8 50 < <(printf 'line 1\nline 2\nline 3\n')
+demo "prgbox" --stdout --title "34. Program box (command)" \
+	--prgbox "Command output:" "printf 'alpha\\nbeta\\n'" 8 50
+demo "pause" --stdout --title "35. Pause" --pause "Continuing in 2 seconds..." 0 0 2
+demo "mixedgauge" --stdout --title "36. Mixed gauge" \
+	--mixedgauge "Progress:" 0 0 60 install "Installing" done "Finished"
+
 # --- Информационное окно и шкала ---------------------------------------
 banner "infobox"
 "$CDIALOG" --title "17. Info box" \
@@ -223,6 +279,7 @@ stop_on_interrupt "$rc"
 cat <<'EOF'
 
 All cdialog widgets have been shown.
-Exit code reference: 0 = OK/Yes, 1 = Cancel/No, 3 = extra button (Back),
-130 = Ctrl+C (interrupt), 255 = Esc or no TTY.
+Exit code reference: 0 = OK/Yes, 1 = Cancel/No, 2 = Help,
+3 = extra button (Back), 5 = timeout, 130 = Ctrl+C (interrupt),
+255 = Esc or no TTY.
 EOF

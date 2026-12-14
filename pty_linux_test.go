@@ -130,9 +130,10 @@ func Test_PTY_InputResult(t *testing.T) {
 // и вызывающий читал это как отказ ("неверный пароль"). Ввод в TUI
 // маскируется, поэтому "***" в кадре есть всегда, а "123" - только из
 // напечатанного результата.
+// spec: REQ-SEC-001
 func Test_PTY_Password_OkButtonKeepsValue(t *testing.T) {
-	out, code := runPTYSend(t, 700*time.Millisecond, []byte("123\t\r"), false,
-		"--stdout", "--password", "pw", "0", "0", "")
+	out, code := runPTYSend(t, 700*time.Millisecond, []byte("123\r"), false,
+		"--stdout", "--insecure", "--password", "pw", "0", "0", "")
 	if code != 0 {
 		t.Fatalf("password code = %d, want 0", code)
 	}

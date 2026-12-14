@@ -13,7 +13,7 @@
 |---|---|---|---|
 | ISO/IEC/IEEE 29148 | качество требований | SPEC/AC | APPLIED |
 | RFC 2119/8174 | MUST/SHOULD/MAY | SPEC | APPLIED |
-| dialog(1) | совместимость CLI/кодов в заявленном подмножестве | SPEC §2-§4 | APPLIED (informative baseline) |
+| dialog(1) | функциональный паритет CLI/кодов/опций | SPEC §2-§4 | APPLIED (informative baseline) |
 | Go stdlib/tcell | API/терминал | код/тесты | APPLIED |
 | ISO 9001 §7.5 | документы/записи | doc/ai | APPLIED |
 | ГОСТ Р 56939 | безопасная разработка | SPEC-F | APPLIED |

@@ -17,7 +17,7 @@ func Test_UI_RangeBox(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	res, code := runSim(t, c, key(tcell.KeyRight), key(tcell.KeyEnter))
+	res, code := runSim(t, c, key(tcell.KeyDown), key(tcell.KeyEnter))
 	if code != 0 || res != "6" {
 		t.Fatalf("range = %q,%d", res, code)
 	}
@@ -58,12 +58,12 @@ func Test_UI_FileSelect(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	res, code := runSim(t, c)
+	res, code := runSim(t, c, key(tcell.KeyEnter))
 	if code != 0 || res != "/tmp/x" {
 		t.Fatalf("fselect = %q,%d", res, code)
 	}
 	c, _ = Parse([]string{"--dselect", "/tmp", "0", "0"})
-	res, code = runSim(t, c)
+	res, code = runSim(t, c, key(tcell.KeyEnter))
 	if code != 0 || res != "/tmp" {
 		t.Fatalf("dselect = %q,%d", res, code)
 	}
@@ -78,8 +78,8 @@ func Test_UI_EditBox(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	res, code := runSim(t, c, key(tcell.KeyEnter))
-	if code != 0 || res != "hello\n" {
+	res, code := runSim(t, c, key(tcell.KeyTab), key(tcell.KeyEnter))
+	if code != 0 || res != "hello" {
 		t.Fatalf("editbox = %q,%d", res, code)
 	}
 }

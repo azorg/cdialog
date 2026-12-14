@@ -42,6 +42,8 @@ help:
 	@echo "  make vet             - go vet ./..."
 	@echo "  make fmt simplify    - rewrite formatting"
 	@echo "  make fmt-check       - fail if gofmt -s is needed"
+	@echo "  make screenshots     - regenerate doc/release/images (tmux+soffice)"
+	@echo "  make coverage-check  - root coverage >= 90%"
 	@echo "  make check           - fmt-check + vet + test + readme-check"
 	@echo "  make ci              - check + build + test-race (as in CI)"
 	@echo "  make install         - install binary and man page into PREFIX"
@@ -66,6 +68,14 @@ test:
 
 test-race:
 	$(GO) test -race -count=1 ./...
+
+coverage-check:
+	@$(GO) test -coverprofile=/tmp/cdialog-cover.out . >/dev/null
+	@cov=$$($(GO) tool cover -func=/tmp/cdialog-cover.out | awk '/total:/{print $$3}' | tr -d '%'); \
+	rm -f /tmp/cdialog-cover.out; \
+	awk -v c="$$cov" 'BEGIN{exit !(c>=90.0)}' || { \
+		echo "coverage: $$cov% < 90.0%" >&2; exit 1; }; \
+	echo "coverage: $$cov% (>=90.0%)"
 
 cover:
 	$(GO) test -coverprofile=$(COVER_FILE) -covermode=atomic ./...
@@ -111,6 +121,11 @@ no-tty:
 
 docs-check:
 	@bash tests/docs.sh
+	@bash scripts/make-screenshots.sh --check
+	@bash tests/docs-completeness.sh
+
+screenshots:
+	@bash scripts/make-screenshots.sh
 
 matrix:
 	@bash tests/matrix-dialog.sh

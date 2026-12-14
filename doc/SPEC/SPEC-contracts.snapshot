@@ -1,6 +1,6 @@
 cdialog                                 СНИМОК КОНТРАКТОВ (СГЕНЕРИРОВАНО)
-doc/SPEC/SPEC-contracts.snapshot        Дата: 2026-12-12
-Ревизия: 46b609e  Инструмент: go doc -all
+doc/SPEC/SPEC-contracts.snapshot        Дата: 2026-12-14
+Ревизия: c65a810  Инструмент: go doc -all
 DO NOT EDIT: scripts/api-snapshot.sh --write.
 
 ================================================================
@@ -58,8 +58,7 @@ FUNCTIONS
 
 func Execute(c *Command) (string, int, error)
     Execute выполняет команду в текущем процессе и возвращает результат без
-    печати. Нужен TUI-приложению: один бинарь, без subprocess и без разбора
-    argv/вывода. Run сохраняет прежнее поведение для shell.
+    печати. Для цепочки возвращает объединённый результат.
 
 func Progress(ctx context.Context, c *Command, updates <-chan int) (
 	code int, err error)
@@ -111,11 +110,92 @@ type Command struct {
 	CancelLabel          string
 	Help                 bool
 	Version              bool
+
+	// Цепочка --and-widget.
+	Next *Command
+
+	// Общие опции dialog.
+	BeginY, BeginX     int
+	BeginSet           bool
+	Aspect             int
+	Colors             bool
+	ColorMode          int
+	ColumnSep          string
+	CrWrap             bool
+	CursorOffLabel     bool
+	DateFmt            string
+	DefaultButton      string
+	EraseOnExit        bool
+	ExitLabel          string
+	HelpButton         bool
+	HelpLabel          string
+	HelpStatus         bool
+	HelpTags           bool
+	HFile              string
+	HLine              string
+	Ignore             bool
+	InputFD            int
+	ISOWeek            bool
+	ItemHelp           bool
+	KeepTite           bool
+	KeepWindow         bool
+	LastKey            bool
+	MaxInput           int
+	NoCancel           bool
+	NoCollapse         bool
+	NoHotList          bool
+	NoItems            bool
+	NoKill             bool
+	NoLabel            string
+	NoLines            bool
+	NoMouse            bool
+	NoNlExpand         bool
+	NoOK               bool
+	NoShadow           bool
+	NoTags             bool
+	OutputFD           int
+	OutputSeparator    string
+	OutputSeparatorSet bool
+	PrintMaxSize       bool
+	PrintSize          bool
+	PrintTextOnly      bool
+	PrintTextSize      bool
+	PrintText          string
+	PrintTextH         int
+	PrintTextW         int
+	PrintVersion       bool
+	Quoted             bool
+	Reorder            bool
+	Scrollbar          bool
+	SeparateWidget     string
+	SingleQuoted       bool
+	SizeErr            bool
+	Sleep              int
+	TabCorrect         bool
+	TabLen             int
+	Timeout            int
+	TimeFmt            string
+	TraceFile          string
+	Trim               bool
+	VisitItems         bool
+	WeekStart          string
+	YesLabel           string
+	CreateRC           string
+	Args               bool
+	RawArgs            []string
+
+	// Состояние выполнения (не входной контракт).
+	TimeoutHit bool
+	BoxW, BoxH int
 }
     Command - разобранная команда cdialog.
 
 func Parse(args []string) (*Command, error)
-    Parse разбирает аргументы (без имени программы) в Command.
+    Parse разбирает аргументы (без имени программы) в Command. Если виджетов
+    несколько, возвращается первый, остальные - через Next.
+
+func ParseAll(args []string) ([]*Command, error)
+    ParseAll разбирает argv в список виджетов цепочки.
 
 type FormField struct {
 	Label string
@@ -133,11 +213,12 @@ type FormField struct {
 type Item struct {
 	Tag   string
 	Desc  string
+	Help  string
 	On    bool
 	Depth int
+	Ord   int
 }
-    Item - пункт списка (tag - возвращаемое значение, desc - отображение,
-    On - отмеченный пункт для --checklist/--radiolist).
+    Item - пункт списка.
 
 type Kind int
     Kind - виджет.
@@ -172,8 +253,10 @@ const (
 	KindFSelect
 	KindDSelect
 	KindMixedGauge
+	// KindNone - команда без виджета (--help/--version/--print-*).
+	KindNone
 )
-    Виджеты cdialog.
+    Виджеты cdialog (значения сохранены для совместимости API).
 
 
 ================================================================

@@ -18,9 +18,11 @@
 
 doc/ai/{plans,bugs,audit,debt,quality,index,STATE.txt}; AGENT-LOG.md; AGENTS.md; doc/CODING-STANDARD.md; README.md; VERSION.txt.
 
-## 3. Эксплуатация
+## 3. Эксплуатация и руководство
 
-doc/man/cdialog.1; manual/README; tests/.
+doc/man/cdialog.1; doc/release/cdialog.md (полное руководство);
+doc/release/images/ (снимки каждого виджета, генерируются
+`scripts/make-screenshots.sh`); tests/.
 
 ## 4. Статусы
 

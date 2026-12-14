@@ -115,9 +115,9 @@ func Test_Parse_ExtraButton(t *testing.T) {
 	if err != nil || !c.ExtraButton || c.ExtraLabel != "Back" {
 		t.Fatalf("extra-label: %+v err=%v", c, err)
 	}
-	// --extra-button без метки - умолчание "Back".
+	// --extra-button без метки - умолчание "Extra" (как в dialog).
 	c, err = Parse([]string{"--extra-button", "--yesno", "ok?", "8", "40"})
-	if err != nil || c.ExtraLabel != "Back" {
+	if err != nil || c.ExtraLabel != "Extra" {
 		t.Fatalf("extra default label: %+v err=%v", c, err)
 	}
 }

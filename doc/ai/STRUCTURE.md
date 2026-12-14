@@ -26,9 +26,10 @@ cdialog/
 ```
 
 ```
-  args.go                      Kind, Item, Command, Parse, разбор виджетов
+  args.go                      Kind, Item, Command, Parse, все опции/виджеты
   args_test.go                 разбор CLI и негативные случаи
-  cdialog.go                   Version, ошибки, Run, Execute, helpText
+  options_test.go              все общие опции, синонимы, цепочки, env
+  cdialog.go                   Version, ошибки, Run, Execute, спецрежимы
   doc.go                       пакетная документация
   execute_test.go              Execute и Progress на SimulationScreen
   layout_test.go               рамка, перенос, ширина рун, размеры
@@ -39,8 +40,15 @@ cdialog/
   result_test.go               вывод результата и коды возврата
   form.go                      --form/--mixedform/--passwordform
   form_test.go                 формы: разбор/UI
-  ui.go                        экран, рамка, все виджеты
+  ui.go                        экран, рамка, меню/списки/ввод/сообщения
   ui_test.go                   поведение виджетов на SimulationScreen
+  extra.go                     fselect/dselect, editbox, inputmenu, buildlist, treeview
+  boxes.go                     textbox/tailbox/tailboxbg/pause
+  misc.go                      rangebox/timebox/calendar/gauge/mixedgauge/programbox/prgbox
+  text.go                      пробелы, \Z-цвета, strftime, кавычки
+  trace.go                     --trace и коды клавиш (--last-key)
+  fd_unix.go, fd_other.go      --input-fd (dup2) и не-Unix заглушка
+  widgets_parity_test.go       поведение виджетов паритета и опций
 ```
 
 cmd/cdialog/
@@ -62,6 +70,9 @@ doc/
 tests/
 
 cdialog-demo.sh интерактивная демонстрация всех виджетов
+matrix-dialog.sh дифференциальная матрица против dialog 1.3 (гейт)
+no-tty.sh      регресс отсутствия TTY
+docs.sh        проверка документов и версии
 
 ---
 
@@ -71,9 +82,11 @@ cdialog-demo.sh интерактивная демонстрация всех в�
   README.txt                   соглашения серии, типы документов
   STRUCTURE.txt                этот файл
   STATE.txt                    текущее состояние, проверки, открытые задачи
-  plans/README.txt             правила ведения планов
+  plans/README.md              правила ведения планов
   plans/0001.plan-bootstrap.txt   старт проекта и переход потребителей
-  bugs/README.txt              реестр баг-отчётов и правила
+  bugs/README.md               реестр баг-отчётов и правила
+  audit/                       аудиты (0001 docs, 0002 debt)
+  quality/TERMINAL-PROTOCOL.md протокол L5 (Astra/Aurora)
 ```
 
 Новые документы:

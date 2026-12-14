@@ -36,10 +36,14 @@ doc/ai/DOCS-INVENTORY.txt                Дата: 2026.12.12
     WORK | doc/ai/PARITY-MATRIX.md | действует | Автор | session
     WORK | doc/ai/plans/README.md | действует | Автор | docs-check
     WORK | doc/ai/plans/0001.plan-bootstrap.md | выполнен | Автор | -
-    WORK | doc/ai/plans/0002.plan-dialog-parity.md | в работе | Автор | session
+    WORK | doc/ai/plans/0002.plan-dialog-parity.md | выполнен | Автор | session
     WORK | doc/ai/bugs/README.md | действует | Автор | docs-check
     WORK | doc/ai/bugs/0001.menu-height.md | исправлен | Автор | -
     WORK | doc/ai/bugs/0002.no-tty-fini.md | исправлен | Автор | -
+    WORK | doc/ai/audit/README.md | действует | Автор | docs-check
+    WORK | doc/ai/audit/0001.docs-completeness.md | закрыт | Автор | session
+    WORK | doc/ai/audit/0002.tech-debt-closure.md | закрыт | Автор | session
+    WORK | doc/ai/quality/TERMINAL-PROTOCOL.md | принят | Автор | L5
     WORK | doc/ai/debt/README.md | действует | Автор | docs-check
     WORK | doc/ai/debt/TECH-DEBT.md | действует | Автор | session
     WORK | doc/ai/quality/DECISIONS.md | действует | Автор | session
@@ -47,6 +51,9 @@ doc/ai/DOCS-INVENTORY.txt                Дата: 2026.12.12
     GEN  | doc/ai/index/TRACE.txt | генерируется | trace.sh | trace-check
     GEN  | doc/SPEC/SPEC-contracts.snapshot | генерируется | api-snapshot.sh | api-check
     HIST | doc/history/ | пусто | Автор | README архива при появлении
+    WORK | tests/docs-completeness.sh | действует | Автор | docs-check
+    WORK | scripts/make-screenshots.sh | действует | Автор | docs-check
+    WORK | doc/release/images/ | генерируется | make-screenshots | docs-check
     WORK | tests/matrix-dialog.sh | действует | Автор | matrix
     WORK | tests/no-tty.sh | действует | Автор | check
     WORK | tests/docs.sh | действует | Автор | check

@@ -253,7 +253,8 @@ PY
 
 run_pandoc_txt() { # $1 in $2 out $3 title
     if [ "$PANDOC" -eq 1 ]; then
-        pandoc -f markdown -t plain --wrap=auto --columns="$COLUMNS_TXT" \
+        pandoc -f markdown-smart -t plain --wrap=auto --columns="$COLUMNS_TXT" \
+               --resource-path="$SOURCE_DIR" \
                --metadata title="$3" -o "$2.tmp" "$1" 2>>"$WORK/pandoc.log" || return 1
         { printf '%s — %s\nВерсия: %s    Дата: %s\n' "$PRODUCT" "$3" "$VERSION" "$DATE";
           printf '=%.0s' $(seq 1 "$COLUMNS_TXT"); printf '\n';
@@ -264,11 +265,35 @@ run_pandoc_txt() { # $1 in $2 out $3 title
     fi
 }
 
+# odt_a4 переводит страницу ODT в A4 и поля 20 мм.
+odt_a4() {
+    [ -f "$1" ] || return 1
+    python3 - "$1" <<'PY'
+import os, sys, zipfile
+path = sys.argv[1]
+tmp = path + ".tmp"
+with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, "w") as zout:
+    for item in zin.infolist():
+        data = zin.read(item.filename)
+        if item.filename == "styles.xml":
+            s = data.decode("utf-8")
+            s = s.replace('fo:page-width="8.5in"', 'fo:page-width="210mm"')
+            s = s.replace('fo:page-height="11in"', 'fo:page-height="297mm"')
+            for side in ("top", "bottom", "left", "right"):
+                s = s.replace(f'fo:margin-{side}="1in"', f'fo:margin-{side}="20mm"')
+            data = s.encode("utf-8")
+        zout.writestr(item, data)
+os.replace(tmp, path)
+PY
+}
+
 run_odt() { # $1 in $2 out $3 title
     [ "$PANDOC" -eq 1 ] || return 1
-    pandoc -f markdown -t odt --toc --toc-depth=2 \
+    pandoc -f markdown-smart -t odt --toc --toc-depth=3 \
+           --resource-path="$SOURCE_DIR" \
            --metadata title="$3" --metadata author="$PRODUCT" \
-           --metadata date="$DATE" -o "$2" "$1" 2>>"$WORK/pandoc.log" || return 1
+           --metadata lang=ru-RU --metadata date="$DATE" -o "$2" "$1" 2>>"$WORK/pandoc.log" || return 1
+    odt_a4 "$2" || return 1
 }
 
 run_pdf() { # $1 md $2 odt $3 pdf $4 title
@@ -288,14 +313,15 @@ run_pdf() { # $1 md $2 odt $3 pdf $4 title
     fi
     # fallback 1: HTML -> weasyprint
     if [ "$PANDOC" -eq 1 ] && [ "$WEASY" -eq 1 ]; then
-        pandoc -f markdown -t html5 --standalone --toc \
+        pandoc -f markdown-smart -t html5 --standalone --toc \
+               --resource-path="$SOURCE_DIR" \
                --metadata title="$4" -o "$WORK/doc.html" "$1" 2>>"$WORK/pandoc.log" || return 1
         weasyprint "$WORK/doc.html" "$3" >>"$WORK/weasy.log" 2>&1 || return 1
         [ -f "$3" ] && return 0
     fi
     # fallback 2: xelatex
     if [ "$PANDOC" -eq 1 ] && [ "$XELATEX" -eq 1 ]; then
-        pandoc -f markdown -t pdf --pdf-engine=xelatex \
+        pandoc -f markdown-smart -t pdf --pdf-engine=xelatex \
                -V geometry:a4paper -V mainfont="DejaVu Sans" \
                --toc --metadata title="$4" -o "$3" "$1" 2>>"$WORK/pandoc.log" || return 1
         [ -f "$3" ] && return 0

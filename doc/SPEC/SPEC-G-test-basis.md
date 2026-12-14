@@ -13,7 +13,7 @@
 
 ## 2. Уровни
 
-L0 fmt/vet/build; L1 unit (args/layout/menu/messages/result); L2 UI (tcell simulation) и PTY; L3 race/нагрузка; L4 покрытие; L5 терминалы/железо; L6 приёмка.
+L0 fmt/vet/build; L1 unit (args/options/layout/menu/messages/result); L2 UI (tcell simulation) и PTY; L3 race/нагрузка; L4 покрытие; L5 терминалы/железо; L6 дифференциальная матрица dialog 1.3; L7 полнота документации/снимки; L8 приёмка.
 
 ## 3. Обязательное
 
@@ -21,7 +21,7 @@ L0 fmt/vet/build; L1 unit (args/layout/menu/messages/result); L2 UI (tcell simul
 
 ## 4. Команды
 
-make check (fmt-check/vet/test/api-check/trace-check); test-race; PTY-тесты на Linux; покрытие/храповик.
+make check (fmt-check/vet/test/api-check/trace-check); make matrix (dialog+tmux, FAIL при отсутствии); test-race; PTY-тесты на Linux; покрытие/храповик.
 
 ## 5. Трассировка
 

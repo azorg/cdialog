@@ -2,39 +2,60 @@
 
 ==============================================================================
 
-Дата: 2026.12.03 Версия: 0.1.0 Фаза: 1 - самостоятельный репозиторий создан, проверки зелёные. Фаза 2 (переход проектов-потребителей на модуль) - не начата.
+Дата: 2026.12.14 Версия: 0.2.0 Фаза: 1 - функциональный паритет с dialog 1.3.
+Фаза 2 (переход проектов-потребителей на модуль) - не начата.
 
 ---
 
 ## СДЕЛАНО
 
- - Создан модуль github.com/azorg/cdialog - простая Go-альтернатива
-dialog(1).
+ - Модуль github.com/azorg/cdialog - функциональная Go-альтернатива
+   dialog(1) 1.3: все виджеты (формы/диалоги) и все общие опции/флаги.
 
- - Корневой пакет cdialog: args.go, cdialog.go, ui.go, progress.go,
-doc.go; cmd/cdialog/main.go.
+ - Корневой пакет cdialog: args.go (разбор всех опций/цепочек),
+   cdialog.go (Run/Execute/dispatch/спецрежимы), ui.go (списки, меню,
+   ввод, сообщения, gauge), form.go, boxes.go, misc.go, extra.go
+   (fselect/dselect, editbox, inputmenu, buildlist, treeview),
+   text.go (пробелы, \Z-цвета, strftime, кавычки), trace.go,
+   fd_unix.go/fd_other.go; cmd/cdialog/main.go.
 
- - Виджеты: menu, checklist, radiolist, inputbox, passwordbox, yesno,
-msgbox, infobox, gauge, form/mixedform/passwordform; API Execute/Progress.
+ - Виджеты: menu, checklist, radiolist, inputmenu, buildlist, treeview,
+   inputbox, passwordbox, form, mixedform, passwordform, textbox,
+   editbox, tailbox, tailboxbg, fselect, dselect, calendar, timebox,
+   rangebox, pause, gauge, mixedgauge, programbox, progressbox, prgbox,
+   yesno, msgbox, infobox.
 
- - Документация: README.md, doc/SPEC/SPEC.md, AGENTS.md,
-doc/CODING-STANDARD.md, doc/ai/*, man-страница.
+ - Опции: полный набор dialog 1.3 и совместимые синонимы; цепочки
+   --and-widget; --file/--args/--; вывод через stdout/stderr/output-fd;
+   separators/quoted/single-quoted; help/extra/default-button; help-status/
+   help-tags/item-help; whitespace/colors/tab; timeout/sleep/last-key;
+   print-*/create-rc/trace; переменные DIALOGOPTS/DIALOG_*/DIALOG_TTY.
 
- - Сборка: Makefile (статический bin/cdialog, версия из VERSION.txt),
-CI GitHub Actions, .gitignore.
+ - Документация: README.md (полные таблицы), man-страница cdialog(1)
+   (все опции, виджеты, форматы, коды, окружение, примеры),
+   doc/release/cdialog.md (полное руководство, 1084 строки, 29 снимков
+   диалогов), doc/SPEC/SPEC.md (функциональный паритет), PARITY-MATRIX.md.
+   Аудит полноты - doc/ai/audit/0001.docs-completeness.md.
 
- - Лицензии сторонних компонентов - doc/licenses/.
+ - Проверки: unit/UI/PTY-тесты, дифференциальная матрица
+   tests/matrix-dialog.sh против установленного dialog 1.3 (66 сценариев).
 
 ---
 
 ## ПРОВЕРКИ
 
 ```
+  make check                        PASS
   go test ./...                     PASS
   go test -race -count=1 ./...      PASS
   go vet ./...                      PASS
   gofmt -l -s .                     пусто
-  CGO_ENABLED=0 go build ./cmd/cdialog  PASS, статический бинарник
+  make matrix                       66/66 PASS (dialog 1.3 + tmux)
+  make docs                         24 стр. A4 PDF, 29 images
+  make docs-check                   полнота: 29 виджетов/29 images
+  make coverage-check               90.0% (>=90.0%)
+  make trace-check                  trace-coverage: OK (40 ids)
+  CGO_ENABLED=0 go build ./...      PASS
   make ci                           прогнать после правок
 ```
 
@@ -50,19 +71,24 @@ CI GitHub Actions, .gitignore.
            (go.mod + ldflags), проверить bin/cdialog --version.
   CD-0003  Фаза 2: прогнать сценарные тесты TUI/инсталляторов
            потребителей; убедиться, что поведение не изменилось.
-  CD-0004  Релиз 0.0.2: сделан (тег v0.0.2); текущая — 0.0.3 (P1 формы).
-  CD-0010  Паритет dialog: P0/P1 (матрица/формы) сделаны; P2-P5 — план 0002.
 ```
 
 ---
 
+Техдолг: открытого нет (`doc/ai/audit/0002.tech-debt-closure.md`);
+TD-006 (Astra/Aurora) принят по протоколу
+`doc/ai/quality/TERMINAL-PROTOCOL.md`.
+
 ## РИСКИ
 
  - До фазы 2 у потребителей остаются локальные копии; новые исправления
-cdialog вносить только в этот репозиторий.
+   cdialog вносить только в этот репозиторий.
 
  - PTY-тесты зависят от окружения (TERM, /dev/ptmx); в CI проверяются
-на Linux.
+   на Linux.
+
+ - Матрица требует установленных dialog 1.3 и tmux; при их отсутствии
+   это FAIL, а не молчаливый SKIP.
 
  - Версия потребителя и версия модуля могут различаться; способ
-подстановки - решение Автора (SPEC 8.2).
+   подстановки - решение Автора (SPEC 8.2).

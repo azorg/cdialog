@@ -3,6 +3,75 @@
 Ведётся агентом по каждому законченному изменению; не нормативный. До 2026-12-13 файл назывался `ChangeLog.ai` (ai-rnd D-16, playbook E); записи и порядок не менялись.
 
 
+## 2026.12.14 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+- ЗАКРЫТО (техдолг/TODO): TD-001/003/005 и CD-0001..0004;
+  аудит `doc/ai/audit/0002.tech-debt-closure.md`, `TODO.md` пуст,
+  `TECH-DEBT.md` — открытого долга нет.
+- ДОБАВЛЕНО: `scripts/trace.sh` проверяет все REQ/INV из SPEC
+  (trace-coverage 40/40); `make coverage-check` (90.0%, гейт в CI);
+  `doc/ai/quality/TERMINAL-PROTOCOL.md` (L5, принят без стенда).
+- ДОБАВЛЕНО: тесты `process_test.go`, `coverage_*.go` — покрытие
+  root 64% → 90.0%; теги INV-001..005, REQ-OBS/QA/AUD/DEF/DOC/ROLE.
+- ИСПРАВЛЕНО: ширина снимков рассчитывается из пикселей (192 dpi,
+  4…16 см), шрифт сопоставим с основным текстом (A-13); пустой
+  buildlist возвращает 1, а не зависает.
+- ПРОВЕРЕНО: `make check`, `make coverage-check`, `make docs`,
+  `make docs-check`, `make ci`, `make matrix` (66/66).
+
+## 2026.12.14 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+- ДОБАВЛЕНО (REQ-DOC-002): полное руководство `doc/release/cdialog.md`
+  (1084 строки, 29 разделов виджетов, рецепты/API/переход с dialog) и
+  29 снимков `doc/release/images/*.png`; снимки генерируются
+  `scripts/make-screenshots.sh` (tmux + SVG + LibreOffice PNG).
+- ИСПРАВЛЕНО: `scripts/build-docs.sh` — A4/поля, `--resource-path` для
+  картинок, `markdown-smart` (не ломать `--опции`), TOC depth 3; PDF
+  руководства 24 страницы, 29 встроенных изображений.
+- ДОБАВЛЕНО: `tests/docs-completeness.sh` (все виджеты/опции dialog,
+  ссылки/размеры снимков, отсутствие устаревших формулировок) и
+  `scripts/make-screenshots.sh --check`; включено в `make docs-check`.
+- ДОКУМЕНТИРОВАНО: аудит `doc/ai/audit/0001.docs-completeness.md`
+  (A-01…A-12 закрыты, R-01…R-04 приняты), SPEC §1.5a/§7.7/§9.5,
+  SPEC-N/R/G, README, STATE, STRUCTURE, DECISIONS D-04.
+- ПРОВЕРЕНО: `make docs`, `make docs-check`, `make check`, `make ci`,
+  `make matrix` (66/66); PDF A4 24 стр.; 29 PNG.
+
+## 2026.12.14 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+- ДОБАВЛЕНО (паритет с dialog 1.3, 0.2.0): полный набор общих опций и
+  синонимов dialog: --file/--args/--ignore/--and-widget/--, вывод
+  (--stderr/--stdout/--output-fd/--input-fd, separators, quoted,
+  single-quoted), кнопки/подписи, help/extra/default-button,
+  help-status/help-tags/item-help, whitespace/colors/tab, timeout/sleep/
+  last-key, print-*/create-rc/trace, DIALOGOPTS/DIALOG_*/DIALOG_TTY.
+- ИСПРАВЛЕНО: fselect/dselect, editbox, inputmenu, buildlist, treeview
+  были заглушками (возвращали входной путь/файл) — реализованы выбор,
+  редактор, Rename (RENAMED, код 3), два списка с переносом и reorder,
+  иерархия со сворачиванием. programbox/progressbox/prgbox сделаны
+  потоковыми; gauge понимает протокол XXX; mixedgauge сразу 0;
+  calendar учитывает длины месяцев/leap year; form получила курсор,
+  flen/ilen и readonly; rangebox — разряды и +/-; pause — отсчёт.
+- ДОБАВЛЕНО: text.go (whitespace, \Z-цвета, strftime, кавычки), trace.go,
+  fd_unix.go/fd_other.go; --input-fd через dup2; --output-fd/коды из
+  окружения; --print-size/--print-text-* совместимы по формату.
+- ДОКУМЕНТИРОВАНО: SPEC 0.2.0 (полный паритет, все опции/виджеты,
+  форматы/коды/цепочки/окружение), man cdialog(1) полностью переписан
+  (все опции, виджеты, форматы, коды, примеры), README, PARITY-MATRIX,
+  STATE, TODO/PLAN, план 0002, STRUCTURE, DOCS-INVENTORY.
+- ДОБАВЛЕНО: options_test.go (все опции/синонимы/цепочки/env),
+  widgets_parity_test.go (fselect/editbox/inputmenu/buildlist/treeview/
+  calendar/range/programbox/progressbox/help/defaultno).
+- ИСПРАВЛЕНО: tests/matrix-dialog.sh — дифференциальная матрица 66
+  сценариев против dialog 1.3; отсутствие dialog/tmux — FAIL (не SKIP);
+  make matrix входит в CI.
+- ИСПРАВЛЕНО: фокус кнопок как в dialog (OK по умолчанию, Tab/Backtab
+  только по кнопкам, --visit-items добавляет список), стрелки/ввод не
+  зависят от фокуса кнопок; --last-key не печатается при Esc и не
+  добавляет ведущий пробел; --no-items игнорируется при --no-tags.
+- ПРОВЕРЕНО: make check, go test ./..., go test -race ./..., make matrix
+  (66/66), gofmt/vet; VERSION 0.2.0. Запись D-03 в DECISIONS.
+
 ## 2026.12.13 [Вс] (модель AI-ассистент, pi) <AI/pi>
 
 - ПЕРЕВЕДЕНО (ai-rnd D-20): README пакетов из go doc — README.md
