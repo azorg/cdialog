@@ -124,6 +124,10 @@ func Test_Parse_BuildTreeInputMenu(t *testing.T) {
 	if err != nil || c.Kind != KindBuildList || len(c.Items) != 2 || !c.Items[0].On {
 		t.Fatalf("buildlist = %+v,%v", c, err)
 	}
+	c, err = Parse([]string{"--buildlist", "b", "0", "0", "0", "a", "one", "on", "b", "two", "off"})
+	if err != nil || !c.Items[0].On || c.Items[1].On {
+		t.Fatalf("buildlist on/off = %+v,%v", c, err)
+	}
 	c, err = Parse([]string{"--treeview", "t", "0", "0", "0", "a", "one", "1", "0", "b", "two", "0", "1"})
 	if err != nil || c.Kind != KindTreeView || len(c.Items) != 2 || c.Items[1].Depth != 1 {
 		t.Fatalf("treeview = %+v,%v", c, err)

@@ -90,6 +90,15 @@ case_run dselect Enter -- --stdout --dselect "/tmp" 0 0
 case_run editbox Tab Enter -- --stdout --editbox "$TMP/text.txt" 0 0
 case_run prgbox Enter -- --stdout --prgbox "p" "printf hi" 0 0
 
+case_run bl_none Enter -- --stdout --buildlist "b" 0 0 4 a one off b two off
+case_run bl_space Space Enter -- --stdout --buildlist "b" 0 0 4 a one off b two off
+case_run bl_tab_space Tab Space Enter -- --stdout --buildlist "b" 0 0 4 a one off b two off
+case_run buildlist Space Enter -- --stdout --buildlist "b" 0 0 4 a one on b two off
+case_run buildlist_off Space Enter -- --stdout --buildlist "b" 0 0 4 a one off b two on
+case_run treeview Down Down Enter -- --stdout --treeview "t" 0 0 4 1 root 0 1 2 child 0 2 1 leaf 0 2
+case_run treeview_depth1 Enter -- --stdout --treeview "t" 0 0 4 1 root 0 2 2 child 0 2
+case_run inputmenu Enter -- --stdout --inputmenu "t" 0 0 0 a one
+case_run mixedgauge Enter -- --stdout --mixedgauge "t" 0 0 50 one 1 two 2
 # Регресс no-tty (bugs/0002) - отдельный сценарий.
 if [ -x bin/cdialog ]; then
     out=$(bin/cdialog --stdout --passwordbox "x" 0 0 </dev/null 2>&1); rc=$?

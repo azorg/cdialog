@@ -826,6 +826,19 @@ func (u *ui) list(c *Command) (string, int) {
 	}
 	focusBtn := -1
 	top := 0
+	// buildlist: две стороны (невыбранные/выбранные). Tab меняет сторону,
+	// Enter на стороне выбранных — отмена (паритет dialog: код 1).
+	build := c.Kind == KindBuildList
+	rightSide := false
+	if build {
+		// Фокус — на первом невыбранном (левая сторона dialog).
+		for i := range on {
+			if !on[i] {
+				sel = i
+				break
+			}
+		}
+	}
 	bs := buttonsFor(c, c.OKLabel, c.CancelLabel)
 
 	minW := 50
@@ -926,6 +939,10 @@ func (u *ui) list(c *Command) (string, int) {
 			case tcell.KeyEnd:
 				sel = len(c.Items) - 1
 			case tcell.KeyTab:
+				if build {
+					rightSide = !rightSide
+					continue
+				}
 				// Обход по кругу: список -> кнопки -> список.
 				if focusBtn < 0 {
 					focusBtn = 0
@@ -952,6 +969,9 @@ func (u *ui) list(c *Command) (string, int) {
 					focusBtn = (focusBtn + 1) % len(bs.labels)
 				}
 			case tcell.KeyEnter:
+				if build && rightSide && focusBtn < 0 {
+					return "", 1
+				}
 				if focusBtn >= 0 {
 					code := bs.codes[focusBtn]
 					if code == 0 || code == 3 {
@@ -970,6 +990,10 @@ func (u *ui) list(c *Command) (string, int) {
 				return u.checked(c, on), 0
 			case tcell.KeyRune:
 				if focusBtn < 0 && (e.Rune() == ' ') {
+					if build {
+						on[sel] = !on[sel]
+						continue
+					}
 					u.toggle(c, on, sel)
 				}
 			}

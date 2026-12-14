@@ -21,18 +21,18 @@
 | --mixedform | ... + itype | да | UI/parse | - |
 | --passwordform | ... | да | UI/matrix | - |
 | --textbox | file h w | да | UI/matrix | - |
-| --tailbox/--tailboxbg | file h w | да | UI | follow; bg - сразу |
+| --tailbox/--tailboxbg | file h w | да | UI | follow; bg - сразу; визуал не сверялся |
 | --programbox/--progressbox | text h w | да | UI | stdin |
 | --pause | text h w sec | да | UI/matrix | - |
-| --buildlist | text h w lh tag item status... | да | UI | базово |
+| --buildlist | text h w lh tag item status... | да | UI/matrix | on/off; фокус слева; Tab→список выбранных, Enter там = 1 |
 | --inputmenu | text h w mh tag item... | да | UI | базово |
-| --treeview | ... depth | да | UI | с глубиной |
+| --treeview | ... depth | да | UI/matrix | с глубиной; матрица |
 | --rangebox | text h w min max def | да | UI/matrix | базово |
 | --timebox | text h w hh mm ss | да | UI/matrix | базово |
 | --calendar | text h w day month year | да | UI/matrix | базово |
-| --fselect | path h w | да | UI/matrix | без браузера |
+| --fselect | path h w | да | UI/matrix | без браузера; матрица |
 | --dselect | dir h w | да | UI/matrix | без браузера |
-| --editbox | file h w | да | UI | базовый редактор |
+| --editbox | file h w | да | UI/matrix | базовый редактор; матрица |
 | --mixedgauge | text h w pct tag item... | да | UI | базово |
 | --prgbox | text cmd h w | да | UI/matrix | shell |
 

@@ -386,11 +386,11 @@ func parseBuildList(c *Command, args []string, i int,
 		return nil, fmt.Errorf("--buildlist: groups of TAG ITEM STATUS")
 	}
 	for j := 0; j < len(rest); j += 3 {
-		st, err := atoi("--buildlist", rest[j+2])
+		on, err := parseOn(rest[j+2])
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("--buildlist: %w", err)
 		}
-		c.Items = append(c.Items, Item{Tag: rest[j], Desc: rest[j+1], On: st != 0})
+		c.Items = append(c.Items, Item{Tag: rest[j], Desc: rest[j+1], On: on})
 	}
 	return c, nil
 }
