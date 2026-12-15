@@ -28,7 +28,7 @@ COVER_FILE := test-cover.out
 COVER_HTML := test-cover.html
 
 .PHONY: all build run demo test test-race cover vet fmt simplify fmt-check \
-	check ci install uninstall clean help readme readme-check
+	check ci install uninstall clean help readme readme-check code-docrefs
 
 help:
 	@echo "cdialog $(VERSION_STR) - targets:"
@@ -98,11 +98,14 @@ fmt-check:
 		echo "gofmt -s is needed:" >&2; echo "$$out" >&2; exit 1; \
 	fi
 
-check: fmt-check vet test api-check trace-check no-tty docs-check readme-check check-external process-check
+check: fmt-check vet test api-check trace-check no-tty docs-check readme-check check-external process-check code-docrefs
 
 # Реестр внешних модулей (REGULATION §2.10).
 check-external:
 	@./scripts/check-external.sh
+
+code-docrefs:
+	@./scripts/code-docrefs.sh
 
 api-check:
 	@bash scripts/api-snapshot.sh
