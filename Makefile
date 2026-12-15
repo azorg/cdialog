@@ -223,3 +223,10 @@ qa-check: ## протоколы qa/: обязательные поля (QA-01)
 	@if [ -d doc/ai/qa ] && [ -f "$(AI_RND)/tools/protocol_check.py" ]; then \
 	  python3 "$(AI_RND)/tools/protocol_check.py" --check --root .; \
 	else echo "qa-check: SKIP (no qa/ai-rnd)"; fi
+.PHONY: audit
+audit: ## отчёт и JSON аудита ai-rnd (SKIP без комплекта)
+	@if [ ! -x "$(AI_RND)/tools/ai-rnd-check.sh" ]; then \
+	  echo "audit: SKIP — нет $(AI_RND)/tools/ai-rnd-check.sh"; exit 0; fi
+	@mkdir -p dist/audit
+	@"$(AI_RND)/tools/ai-rnd-check.sh" --report dist/audit/report.md --json . > dist/audit/report.json
+	@echo "audit: dist/audit/report.md"
