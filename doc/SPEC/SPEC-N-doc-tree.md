@@ -9,7 +9,8 @@
 
 ```
     doc/SPEC/SPEC.md      нормативное ядро
-    doc/SPEC/IDEA.md      замысел (информативный)
+    IDEA.md/IDEA.pdf      замысел (информативный живой артефакт, корень;
+                          PDF производный, make idea-pdf/idea-check)
     doc/SPEC/SPEC-A..U     приложения (A-G, H, I, J, N, O, R, S, U)
     doc/SPEC/README.md    индекс/правила
 ```

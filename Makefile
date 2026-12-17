@@ -98,7 +98,7 @@ fmt-check:
 		echo "gofmt -s is needed:" >&2; echo "$$out" >&2; exit 1; \
 	fi
 
-check: fmt-check vet test api-check trace-check no-tty docs-check readme-check check-external process-check code-docrefs
+check: fmt-check vet test api-check trace-check no-tty docs-check readme-check check-external process-check idea-check code-docrefs
 
 # Реестр внешних модулей (REGULATION §2.10).
 check-external:
@@ -195,7 +195,7 @@ brief:
 AI_RND ?= $(HOME)/work/ai-rnd
 PLAN_SINCE ?= 4
 
-process-check: change-check plan-check decisions evidence-check changelog-check qa-check
+process-check: change-check plan-check decisions evidence-check changelog-check qa-check idea-check
 
 change-check: ## пакеты изменения SPEC
 	@if [ -f "$(AI_RND)/tools/change_check.py" ]; then \
@@ -226,6 +226,21 @@ qa-check: ## протоколы qa/: обязательные поля (QA-01)
 	@if [ -d doc/ai/qa ] && [ -f "$(AI_RND)/tools/protocol_check.py" ]; then \
 	  python3 "$(AI_RND)/tools/protocol_check.py" --check --root .; \
 	else echo "qa-check: SKIP (no qa/ai-rnd)"; fi
+
+idea-check: ## IDEA↔SPEC: принципы, карта, отпечаток PDF
+	@if [ -f IDEA.md ]; then \
+		if [ -f "$(AI_RND)/tools/idea_check.py" ]; then \
+			python3 "$(AI_RND)/tools/idea_check.py" --check --root .; \
+		else echo "idea-check: FAIL: нет $(AI_RND)/tools/idea_check.py"; exit 1; fi; \
+	else echo "idea-check: SKIP (no root IDEA.md)"; fi
+
+idea-pdf: ## IDEA.md -> IDEA.pdf (производный артефакт)
+	@if [ -f IDEA.md ]; then \
+		if [ -f "$(AI_RND)/tools/build_features.py" ]; then \
+			python3 "$(AI_RND)/tools/build_features.py" --profile idea \
+				--src $(CURDIR)/IDEA.md --out $(CURDIR)/IDEA.pdf; \
+		else echo "idea-pdf: FAIL: нет $(AI_RND)/tools/build_features.py"; exit 1; fi; \
+	else echo "idea-pdf: SKIP (no root IDEA.md)"; fi
 .PHONY: audit
 audit: ## отчёт и JSON аудита ai-rnd (SKIP без комплекта)
 	@if [ ! -x "$(AI_RND)/tools/ai-rnd-check.sh" ]; then \

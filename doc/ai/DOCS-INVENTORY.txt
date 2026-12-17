@@ -1,12 +1,13 @@
 cdialog                                  ИНВЕНТАРЬ ДОКУМЕНТОВ
-doc/ai/DOCS-INVENTORY.txt                Дата: 2026.12.12
+doc/ai/DOCS-INVENTORY.txt                Дата: 2026-12-17
 Статус: действует
 
     ТИП | ПУТЬ | СТАТУС | ВЛАДЕЛЕЦ | ПРОВЕРКА
     ----|------|--------|----------|----------
     NORM | doc/SPEC/SPEC.md | действует | Автор | docs-check/spec-review
     NORM | VERSION.txt | действует | Автор | docs-check
-    NORM | doc/SPEC/IDEA.md | информативный | Автор | ревью
+    NORM | IDEA.md | информативный | Автор | idea-check
+    DERIVED | IDEA.pdf | производный | make idea-pdf | idea-check
     NORM | doc/SPEC/SPEC-A-architecture.md | действует | Автор | docs-check/spec-review
     NORM | doc/SPEC/SPEC-B-data-model.md | действует | Автор | docs-check/spec-review
     NORM | doc/SPEC/SPEC-C-domain-rules.md | действует | Автор | docs-check/spec-review

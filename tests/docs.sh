@@ -7,8 +7,9 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$ROOT" || exit 2
 fail=0
 need=(README.md AGENTS.md TODO.md PLAN.md VERSION.txt
+      IDEA.md IDEA.pdf
       doc/CODING-STANDARD.md doc/man/cdialog.1
-      doc/SPEC/SPEC.md doc/SPEC/IDEA.md doc/SPEC/README.md
+      doc/SPEC/SPEC.md doc/SPEC/README.md
       doc/SPEC/SPEC-A-architecture.md doc/SPEC/SPEC-B-data-model.md
       doc/SPEC/SPEC-C-domain-rules.md doc/SPEC/SPEC-D-interfaces.md
       doc/SPEC/SPEC-E-nfr.md doc/SPEC/SPEC-F-security.md

@@ -272,6 +272,13 @@ cdialog [общие-опции] ВИДЖЕТ АРГУМЕНТЫ... [--and-widget
 
 ## 6. ЗАВИСИМОСТИ И СБОРКА
 
+REQ-BUILD-001 (MUST) Технические опоры продукта: единый статический
+бинарник без CGO, libdialog/libncurses и системного пакета dialog
+(INV-005); версия берётся только из VERSION.txt и подставляется
+линкером (литерал версии в коде не дублируется, §6.4); потребители
+подключают модуль github.com/azorg/cdialog и не держат локальных копий
+пакета (§8.1). Проверка: `make check` (сборка/тесты), ревью SPEC §6/§8.
+
 6.1. Модуль: github.com/azorg/cdialog, Go 1.27+.
 
 6.2. Runtime-зависимости: github.com/gdamore/tcell/v2, github.com/rivo/uniseg, golang.org/x/term (размер терминала для --print-maxsize) и их транзитивные пакеты. Тестовая: github.com/creack/pty.
@@ -350,7 +357,7 @@ cdialog [общие-опции] ВИДЖЕТ АРГУМЕНТЫ... [--and-widget
 | INV-007 | цепочки --and-widget и разделители | §3.5 |
 | INV-008 | коды/окружение dialog | §3.1, §3.2 |
 
-REQ-CLI-001 (MUST) Разбор опций/виджетов соответствует §2; ошибки - код 255. REQ-CLI-002 (MUST) Неизвестная опция - ошибка, если нет --ignore; --help/--version без TUI. REQ-CLI-003 (MUST) Коды возврата и вывод соответствуют §3. REQ-CLI-004 (MUST) --stdout/--stderr/--output-fd/--separate-output/--output-separator/--separate-widget/--clear работают по §3. REQ-CLI-005 (MUST) --file/--args/-- работают по §2.3. REQ-UI-001 (MUST) Рамка/заголовок/перенос/кнопки не выходят за экран. REQ-UI-002 (MUST) Меню/списки/фокус/Tab/Enter/Esc/горячие клавиши - по §4.3. REQ-UI-003 (MUST) Проверка/радио: Space, ON/OFF, один выбор; checklist/buildlist/treeview - по §4.3-4.5. REQ-UI-004 (MUST) Input/password/yesno/msgbox/infobox/gauge/pause - по §4.6, §4.13, §4.14, §4.16. REQ-UI-005 (MUST) form/mixedform/passwordform - аргументы/поля/типы/навигация/результат по §2.2, §4.7. REQ-UI-006 (MUST) textbox/tailbox/editbox/fselect/dselect/calendar/timebox/rangebox - по §4.8-4.12. REQ-UI-007 (MUST) programbox/progressbox/prgbox/mixedgauge - потоковый вывод и коды по §4.13-4.15. REQ-UI-008 (MUST) Help/Extra/OK/Cancel, --default-button, подписи, --no-ok/--no-cancel - по §4.17. REQ-API-001 (MUST) Parse/Run/Execute/Progress/ошибки - по §5. REQ-API-002 (MUST) API без глобального состояния, кроме Version. REQ-QA-001 (MUST) Тесты/race/gofmt/vet; дефект - регресс. REQ-QA-002 (MUST) Дифференциальная матрица с dialog 1.3 - гейт. REQ-COMPAT-001 (MUST) Функциональная совместимость с dialog(1) 1.3 по §1.5. REQ-DOC-001 (MUST) README/man/SPEC/PARITY-MATRIX соответствуют поведению. REQ-DOC-002 (MUST) Полное руководство содержит снимок каждого виджета; снимки воспроизводимы, включены в сборку docs и проверяются автоматически. REQ-SEC-001 (MUST) Секреты не печатаются; пароль не эхом (кроме --insecure).
+REQ-CLI-001 (MUST) Разбор опций/виджетов соответствует §2; ошибки - код 255. REQ-CLI-002 (MUST) Неизвестная опция - ошибка, если нет --ignore; --help/--version без TUI. REQ-CLI-003 (MUST) Коды возврата и вывод соответствуют §3. REQ-CLI-004 (MUST) --stdout/--stderr/--output-fd/--separate-output/--output-separator/--separate-widget/--clear работают по §3. REQ-CLI-005 (MUST) --file/--args/-- работают по §2.3. REQ-UI-001 (MUST) Рамка/заголовок/перенос/кнопки не выходят за экран. REQ-UI-002 (MUST) Меню/списки/фокус/Tab/Enter/Esc/горячие клавиши - по §4.3. REQ-UI-003 (MUST) Проверка/радио: Space, ON/OFF, один выбор; checklist/buildlist/treeview - по §4.3-4.5. REQ-UI-004 (MUST) Input/password/yesno/msgbox/infobox/gauge/pause - по §4.6, §4.13, §4.14, §4.16. REQ-UI-005 (MUST) form/mixedform/passwordform - аргументы/поля/типы/навигация/результат по §2.2, §4.7. REQ-UI-006 (MUST) textbox/tailbox/editbox/fselect/dselect/calendar/timebox/rangebox - по §4.8-4.12. REQ-UI-007 (MUST) programbox/progressbox/prgbox/mixedgauge - потоковый вывод и коды по §4.13-4.15. REQ-UI-008 (MUST) Help/Extra/OK/Cancel, --default-button, подписи, --no-ok/--no-cancel - по §4.17. REQ-API-001 (MUST) Parse/Run/Execute/Progress/ошибки - по §5. REQ-API-002 (MUST) API без глобального состояния, кроме Version. REQ-QA-001 (MUST) Тесты/race/gofmt/vet; дефект - регресс. REQ-QA-002 (MUST) Дифференциальная матрица с dialog 1.3 - гейт. REQ-COMPAT-001 (MUST) Функциональная совместимость с dialog(1) 1.3 по §1.5. REQ-DOC-001 (MUST) README/man/SPEC/PARITY-MATRIX соответствуют поведению. REQ-DOC-002 (MUST) Полное руководство содержит снимок каждого виджета; снимки воспроизводимы, включены в сборку docs и проверяются автоматически. REQ-DOC-003 (MUST) В коде продукта нет ссылок на исторические документы ИИ-разработки (`doc/ai`); проверка `make code-docrefs` (раздел «ПЕРЕДАЧА КОДА ВНЕ ПРОЕКТА» ниже). REQ-DOC-004 (MUST) IDEA — живой артефакт: `IDEA.md`/`IDEA.pdf` в корне, принципы с картой `idea:spec-map`; проверка `make idea-check` (раздел «АРТЕФАКТЫ И ДОКУМЕНТЫ ПРОЕКТА» ниже). REQ-BUILD-001 (MUST) Статический бинарник без CGO/внешних библиотек; версия только из VERSION.txt; потребители без локальных копий (§6, §8). REQ-SEC-001 (MUST) Секреты не печатаются; пароль не эхом (кроме --insecure).
 
 ---
 
@@ -396,11 +403,25 @@ REQ-OBS-004 (MUST) Проверяемость: тесты на коды возв
 
 ## ПЕРЕДАЧА КОДА ВНЕ ПРОЕКТА
 
-REQ-DOC-001 (MUST) В коде продукта нет ссылок на исторические документы
+REQ-DOC-003 (MUST) В коде продукта нет ссылок на исторические документы
 ИИ-разработки (`doc/ai`): при передаче исходников в испытательную
 лабораторию или на аудит такие ссылки обязывают раскрывать документы,
 которые не передаются. Ссылки на SPEC и нормативные документы проекта
 допустимы. Инфраструктура сборки/проверок — вне области (исключения —
 `code-docrefs.conf` проекта с причиной). Проверка: `make code-docrefs`
 (гейт `templates/scripts/code-docrefs.sh`, REGULATION §6.12 ai-rnd,
-решение D-40) — 0 находок.
+решение D-40) — 0 находок. (Изначально имел ID REQ-DOC-001 и
+конфликтовал с требованием §10 о соответствии документации; перенумерован
+2026-12-17.)
+
+## АРТЕФАКТЫ И ДОКУМЕНТЫ ПРОЕКТА
+
+REQ-DOC-004 (MUST) IDEA — живой артефакт: `IDEA.md` (корень проекта,
+информативный) содержит принципы и обязательные подходы, достаточность
+для производной SPEC и оценку эффективности с фактами/ограничениями;
+каждый принцип сопоставлен с существующим `REQ/INV/AC` в блоке
+`idea:spec-map`. `IDEA.pdf` (корень) — производный артефакт из
+Markdown, руками не правится. `make idea-pdf` пересобирает PDF;
+`make idea-check` (структура, карта, отпечаток PDF) входит в `make
+check`; без IDEA/SPEC — `SKIP`. Проверка: GATE `make idea-check`,
+PROC — ревью IDEA (ai-rnd §2.2, шаблон SPEC).

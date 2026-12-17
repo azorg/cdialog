@@ -25,6 +25,7 @@ REQ-API-001 | form_test.go:Test_Parse_Form | -
 REQ-API-002 | process_test.go:Test_Process_NoGlobalState | -
 REQ-AUD-001 | process_test.go:Test_Process_AuditRegistry | -
 REQ-AUD-002 | process_test.go:Test_Process_AuditVerification | -
+REQ-BUILD-001 | process_test.go:Test_Process_BuildPillars | -
 REQ-CHG-001 | process_test.go:Test_Process_Decisions | -
 REQ-CHG-002 | process_test.go:Test_Process_SpecVersion | -
 REQ-CLI-001 | args_test.go:Test_Parse_Menu | -
@@ -44,6 +45,8 @@ REQ-DEF-001 | process_test.go:Test_Process_BugReports | -
 REQ-DEF-002 | process_test.go:Test_Process_CAPA | -
 REQ-DOC-001 | messages_test.go:Test_Messages_English | -
 REQ-DOC-002 | process_test.go:Test_Process_ManualScreenshots | -
+REQ-DOC-003 | process_test.go:Test_Process_CodeDocrefs | -
+REQ-DOC-004 | process_test.go:Test_Process_IdeaArtifact | -
 REQ-OBS-001 | process_test.go:Test_Process_Diagnostics | -
 REQ-OBS-002 | process_test.go:Test_Process_ExitCodes | -
 REQ-OBS-003 | process_test.go:Test_Process_SecretsAndStderr | -

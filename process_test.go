@@ -4,10 +4,13 @@
 package cdialog
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"go/ast"
 	goparser "go/parser"
 	gotoken "go/token"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -233,5 +236,63 @@ func Test_Process_RoleAndReview(t *testing.T) {
 	}
 	if !strings.Contains(rootFile(t, "doc/ai/audit/0001.docs-completeness.md"), "Владелец: Автор") {
 		t.Error("audit has no owner")
+	}
+}
+
+// spec: REQ-BUILD-001
+func Test_Process_BuildPillars(t *testing.T) {
+	if _, err := os.Stat("VERSION.txt"); err != nil {
+		t.Error("VERSION.txt missing")
+	}
+	if !strings.Contains(rootFile(t, "Makefile"), "CGO_ENABLED=0") {
+		t.Error("build must be static: CGO_ENABLED=0 missing in Makefile")
+	}
+}
+
+// spec: REQ-DOC-003
+func Test_Process_CodeDocrefs(t *testing.T) {
+	var bad []string
+	_ = filepath.Walk(".", func(path string, info os.FileInfo, err error) error {
+		if err != nil || info.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
+			return nil
+		}
+		if strings.Contains(rootFile(t, path), "doc/ai") {
+			bad = append(bad, path)
+		}
+		return nil
+	})
+	if len(bad) > 0 {
+		t.Errorf("references to doc/ai in product code: %v", bad)
+	}
+}
+
+// spec: REQ-DOC-004
+func Test_Process_IdeaArtifact(t *testing.T) {
+	idea := rootFile(t, "IDEA.md")
+	if !strings.Contains(idea, "<!-- idea:principles -->") || !strings.Contains(idea, "<!-- idea:spec-map -->") {
+		t.Error("IDEA.md must contain idea:principles and idea:spec-map blocks")
+	}
+	pdf, err := os.ReadFile("IDEA.pdf")
+	if err != nil {
+		t.Fatalf("IDEA.pdf: %v", err)
+	}
+	if len(pdf) == 0 {
+		t.Error("IDEA.pdf is empty")
+	}
+	// Отпечаток в PDF — глифы (ToUnicode CMap), поэтому проверка
+	// текстового слоя через pdftotext (как в idea_check); без
+	// pdftotext — SKIP (гейт idea-check покрывает).
+	pt, err := exec.LookPath("pdftotext")
+	if err != nil {
+		t.Skip("pdftotext not found; fingerprint check covered by make idea-check")
+	}
+	out, err := exec.Command(pt, "IDEA.pdf", "-").Output()
+	if err != nil {
+		t.Fatalf("pdftotext: %v", err)
+	}
+	sum := sha256.Sum256([]byte(idea))
+	want := "IDEA-SHA256:" + hex.EncodeToString(sum[:])
+	if !strings.Contains(string(out), want) {
+		t.Errorf("IDEA.pdf is stale: fingerprint %s not found", want)
 	}
 }

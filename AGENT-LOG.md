@@ -2,6 +2,30 @@
 
 Ведётся агентом по каждому законченному изменению; не нормативный. До 2026-12-13 файл назывался `ChangeLog.ai` (ai-rnd D-16, playbook E); записи и порядок не менялись.
 
+## 2026-12-17 [Чт] (модель AI-ассистент, pi) <AI/pi>
+
+- Миграция на уточнённый регламент ai-rnd (IDEA-артефакт, протоколы
+  испытаний, git-flow):
+  - `IDEA.md` перенесён в корень (`git mv doc/SPEC/IDEA.md IDEA.md`),
+    переработан по шаблону: принципы `I-01..I-09`
+    (`idea:principles`), достаточность, оценка эффективности,
+    карта `idea:spec-map` на `REQ-BUILD/CLI/UI/QA/COMPAT/DOC/OBS/
+    DEF/CHG/AUD/ROLE/INV`; собран производный `IDEA.pdf`
+    (отпечаток `IDEA-SHA256`).
+  - SPEC: новый `REQ-BUILD-001` (статический бинарник, версия из
+    VERSION.txt, потребители без копий); `REQ-DOC-004` (IDEA — живой
+    артефакт); устранён конфликт ID: требование code-docrefs из
+    «ПЕРЕДАЧА КОДА ВНЕ ПРОЕКТА» (дублировало REQ-DOC-001 §10) —
+    перенумеровано в `REQ-DOC-003`; сводка §10 дополнена.
+  - Makefile: цели `idea-check`/`idea-pdf`, `idea-check` в `check`/
+    `process-check`.
+  - Протоколы (§2.6/§13.F): `templates/protocol.md`,
+    `templates/load-report.md`, `doc/ai/qa/README.md` — терминология
+    «отчёт»/«протокол испытаний», именование, серия `load/`.
+  - AGENTS.md: объявлен регламент git-flow (§5.12.1.0): GitHub Flow,
+    ствол `main`.
+  - `make idea-check` PASS; код и контракты не менялись.
+
 
 ## 2026.12.15 [Вт] (модель AI-ассистент, pi) <AI/pi>
 
