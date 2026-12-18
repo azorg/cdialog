@@ -2,6 +2,8 @@ cdialog — матрица трассировки (сгенерировано sc
 
 Требование | Тест | Происхождение
 -----------|-----|--------------
+AC-DEBT-01 | process_debt_test.go:Test_Process_DebtRegistry | -
+AC-DEBT-02 | process_debt_test.go:Test_Process_DebtRegistry | -
 INV-001 | layout_test.go:Test_Layout_ExplicitSizeIsLowerBound | -
 INV-002 | result_test.go:Test_EmitResult_Stdout | -
 INV-003 | coverage_extra_test.go:Test_Run_DumbTERM_Extra | -
@@ -46,6 +48,14 @@ REQ-CLI-003 | result_test.go:Test_EmitResult_Stdout | -
 REQ-CLI-004 | widgets_parity_test.go:Test_Parity_QuotedChecklist | -
 REQ-CLI-005 | options_test.go:Test_Parse_File | -
 REQ-COMPAT-001 | widgets_parity_test.go:Test_Parity_QuotedChecklist | -
+REQ-DEBT-001 | process_debt_test.go:Test_Process_DebtRegistry | -
+REQ-DEBT-002 | process_debt_test.go:Test_Process_DebtRules | -
+REQ-DEBT-003 | process_debt_test.go:Test_Process_DebtRegistry | -
+REQ-DEBT-004 | process_debt_test.go:Test_Process_DebtRules | -
+REQ-DEBT-005 | process_debt_test.go:Test_Process_DebtRegistry | -
+REQ-DEBT-006 | process_debt_test.go:Test_Process_DebtRegistry | -
+REQ-DEBT-007 | process_debt_test.go:Test_Process_DebtRules | -
+REQ-DEBT-008 | process_debt_test.go:Test_Process_DebtRules | -
 REQ-DEF-001 | process_audit_test.go:Test_Process_AuditBugTemplateUpstream | -
 REQ-DEF-001 | process_test.go:Test_Process_BugReports | -
 REQ-DEF-002 | process_test.go:Test_Process_CAPA | -

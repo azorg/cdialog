@@ -59,6 +59,13 @@ doc/ai/DOCS-INVENTORY.txt                Дата: 2026-12-17
     WORK | templates/external-audit.md | действует | Автор | audit-check
     WORK | templates/external-audit-report.md | действует | Автор | audit-check
     TOOL | scripts/audit-check.py | действует | Автор | audit-check/check
+    WORK | doc/ai/plans/0007.plan-ai-rnd-debt-management.md | выполнен | Автор | plan-check
+    WORK | doc/ai/plans/0007.findings.md | выполнен | Автор | plan-check
+    WORK | doc/ai/debt/README.md | действует | Автор | docs-check
+    WORK | doc/ai/debt/TECH-DEBT.md | действует | Автор | debt-check
+    NORM | doc/SPEC/SPEC-T-debt.md | действует | Автор | docs-check
+    WORK | templates/debt.md | действует | Автор | docs-check
+    WORK | tests/debt-gate.sh | действует | Автор | debt-selftest
     HIST | doc/history/ | пусто | Автор | README архива при появлении
     WORK | tests/docs-completeness.sh | действует | Автор | docs-check
     WORK | scripts/make-screenshots.sh | действует | Автор | docs-check
