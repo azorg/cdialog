@@ -25,6 +25,11 @@ REQ-API-001 | form_test.go:Test_Parse_Form | -
 REQ-API-002 | process_test.go:Test_Process_NoGlobalState | -
 REQ-AUD-001 | process_test.go:Test_Process_AuditRegistry | -
 REQ-AUD-002 | process_test.go:Test_Process_AuditVerification | -
+REQ-AUD-003 | process_audit_test.go:Test_Process_AuditExternalTemplates | -
+REQ-AUD-004 | process_audit_test.go:Test_Process_AuditBugTemplateUpstream | -
+REQ-AUD-004 | process_audit_test.go:Test_Process_AuditExternalTemplates | -
+REQ-AUD-005 | process_audit_test.go:Test_Process_AuditExternalTemplates | -
+REQ-AUD-006 | process_audit_test.go:Test_Process_AuditBugTemplateUpstream | -
 REQ-BUILD-001 | process_test.go:Test_Process_BuildPillars | -
 REQ-CHG-001 | process_test.go:Test_Process_Decisions | -
 REQ-CHG-002 | process_test.go:Test_Process_SpecVersion | -
@@ -41,6 +46,7 @@ REQ-CLI-003 | result_test.go:Test_EmitResult_Stdout | -
 REQ-CLI-004 | widgets_parity_test.go:Test_Parity_QuotedChecklist | -
 REQ-CLI-005 | options_test.go:Test_Parse_File | -
 REQ-COMPAT-001 | widgets_parity_test.go:Test_Parity_QuotedChecklist | -
+REQ-DEF-001 | process_audit_test.go:Test_Process_AuditBugTemplateUpstream | -
 REQ-DEF-001 | process_test.go:Test_Process_BugReports | -
 REQ-DEF-002 | process_test.go:Test_Process_CAPA | -
 REQ-DOC-001 | messages_test.go:Test_Messages_English | -

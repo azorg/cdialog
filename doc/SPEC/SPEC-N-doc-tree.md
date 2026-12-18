@@ -17,7 +17,7 @@
 
 ## 2. Рабочие
 
-doc/ai/{plans,bugs,audit,debt,quality,index,STATE.txt}; AGENT-LOG.md; AGENTS.md; doc/CODING-STANDARD.md; README.md; VERSION.txt.
+doc/ai/{plans,bugs,audit,debt,quality,index,STATE.txt}; templates/ (protocol, load-report, bug, external-audit, external-audit-report); AGENT-LOG.md; AGENTS.md; doc/CODING-STANDARD.md; README.md; VERSION.txt.
 
 ## 3. Эксплуатация и руководство
 

@@ -24,7 +24,11 @@ need=(README.md AGENTS.md TODO.md PLAN.md VERSION.txt
       doc/ai/audit/README.md doc/ai/audit/0001.docs-completeness.md
       doc/ai/audit/0002.tech-debt-closure.md
       doc/ai/quality/TERMINAL-PROTOCOL.md
-      doc/ai/plans/README.md doc/ai/bugs/README.md)
+      doc/ai/plans/README.md doc/ai/bugs/README.md
+      templates/bug.md templates/external-audit.md
+      templates/external-audit-report.md
+      doc/ai/plans/0006.plan-ai-rnd-audit-process.md
+      doc/ai/plans/0006.findings.md)
 for f in "${need[@]}"; do
     [ -s "$f" ] || { echo "MISSING: $f" >&2; fail=1; }
 done

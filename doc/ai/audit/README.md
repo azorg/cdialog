@@ -20,3 +20,15 @@
 | 0001 | Полнота документации и руководства | ЗАКРЫТ (остаточные приняты) |
 | 0002 | Закрытие техдолга и TODO | ЗАКРЫТ |
 
+
+## Внешний аудит (2026-12-18)
+
+Внешний аудит ведётся как процесс сессий (ai-rnd REGULATION §5.16):
+документ — `doc/ai/audit/YYYY-MM-external-audit.md` по шаблону
+`templates/external-audit.md` (учёт сессий, находки с предварительной
+первопричиной и явным upstream-ответом, план мероприятий); итоговый
+отчёт — `doc/ai/audit/YYYY-MM-external-audit-report.md` + производный
+`.pdf` с отпечатком `AUDIT-REPORT-SHA256` по шаблону
+`templates/external-audit-report.md`. Баг-отчёты — по
+`templates/bug.md`; при наличии `forked/` — реестр
+`doc/FORK-BUGS.md`. Гейт — `make audit-check` (в `process-check`).

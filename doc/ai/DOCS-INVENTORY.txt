@@ -51,6 +51,14 @@ doc/ai/DOCS-INVENTORY.txt                Дата: 2026-12-17
     WORK | doc/ai/quality/COVERAGE-BASELINE.txt | действует | Автор | metrics
     GEN  | doc/ai/index/TRACE.txt | генерируется | trace.sh | trace-check
     GEN  | doc/SPEC/SPEC-contracts.snapshot | генерируется | api-snapshot.sh | api-check
+    WORK | doc/ai/plans/0006.plan-ai-rnd-audit-process.md | выполнен | Автор | plan-check
+    WORK | doc/ai/plans/0006.findings.md | выполнен | Автор | plan-check
+    WORK | templates/protocol.md | действует | Автор | docs-check
+    WORK | templates/load-report.md | действует | Автор | docs-check
+    WORK | templates/bug.md | действует | Автор | audit-check
+    WORK | templates/external-audit.md | действует | Автор | audit-check
+    WORK | templates/external-audit-report.md | действует | Автор | audit-check
+    TOOL | scripts/audit-check.py | действует | Автор | audit-check/check
     HIST | doc/history/ | пусто | Автор | README архива при появлении
     WORK | tests/docs-completeness.sh | действует | Автор | docs-check
     WORK | scripts/make-screenshots.sh | действует | Автор | docs-check
