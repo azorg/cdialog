@@ -359,6 +359,39 @@ REQ-BUILD-001 (MUST) Технические опоры продукта: еди�
 
 REQ-CLI-001 (MUST) Разбор опций/виджетов соответствует §2; ошибки - код 255. REQ-CLI-002 (MUST) Неизвестная опция - ошибка, если нет --ignore; --help/--version без TUI. REQ-CLI-003 (MUST) Коды возврата и вывод соответствуют §3. REQ-CLI-004 (MUST) --stdout/--stderr/--output-fd/--separate-output/--output-separator/--separate-widget/--clear работают по §3. REQ-CLI-005 (MUST) --file/--args/-- работают по §2.3. REQ-UI-001 (MUST) Рамка/заголовок/перенос/кнопки не выходят за экран. REQ-UI-002 (MUST) Меню/списки/фокус/Tab/Enter/Esc/горячие клавиши - по §4.3. REQ-UI-003 (MUST) Проверка/радио: Space, ON/OFF, один выбор; checklist/buildlist/treeview - по §4.3-4.5. REQ-UI-004 (MUST) Input/password/yesno/msgbox/infobox/gauge/pause - по §4.6, §4.13, §4.14, §4.16. REQ-UI-005 (MUST) form/mixedform/passwordform - аргументы/поля/типы/навигация/результат по §2.2, §4.7. REQ-UI-006 (MUST) textbox/tailbox/editbox/fselect/dselect/calendar/timebox/rangebox - по §4.8-4.12. REQ-UI-007 (MUST) programbox/progressbox/prgbox/mixedgauge - потоковый вывод и коды по §4.13-4.15. REQ-UI-008 (MUST) Help/Extra/OK/Cancel, --default-button, подписи, --no-ok/--no-cancel - по §4.17. REQ-API-001 (MUST) Parse/Run/Execute/Progress/ошибки - по §5. REQ-API-002 (MUST) API без глобального состояния, кроме Version. REQ-QA-001 (MUST) Тесты/race/gofmt/vet; дефект - регресс. REQ-QA-002 (MUST) Дифференциальная матрица с dialog 1.3 - гейт. REQ-COMPAT-001 (MUST) Функциональная совместимость с dialog(1) 1.3 по §1.5. REQ-DOC-001 (MUST) README/man/SPEC/PARITY-MATRIX соответствуют поведению. REQ-DOC-002 (MUST) Полное руководство содержит снимок каждого виджета; снимки воспроизводимы, включены в сборку docs и проверяются автоматически. REQ-DOC-003 (MUST) В коде продукта нет ссылок на исторические документы ИИ-разработки (`doc/ai`); проверка `make code-docrefs` (раздел «ПЕРЕДАЧА КОДА ВНЕ ПРОЕКТА» ниже). REQ-DOC-004 (MUST) IDEA — живой артефакт: `IDEA.md`/`IDEA.pdf` в корне, принципы с картой `idea:spec-map`; проверка `make idea-check` (раздел «АРТЕФАКТЫ И ДОКУМЕНТЫ ПРОЕКТА» ниже). REQ-BUILD-001 (MUST) Статический бинарник без CGO/внешних библиотек; версия только из VERSION.txt; потребители без локальных копий (§6, §8). REQ-SEC-001 (MUST) Секреты не печатаются; пароль не эхом (кроме --insecure).
 
+### Безопасная разработка (приложения F/J/U)
+
+Норматив — `doc/SPEC/SPEC-F-security.md` (активы, границы доверия,
+модель угроз, классы C-01..C-12), `SPEC-J-external-norms.md` (§4a
+SSDF/ASVS, §4b), `SPEC-U-normative-refs.md`.
+
+REQ-SDL-001 (MUST) Внутренний аудит всех найденных ошибок
+(собственных, тестовых, внешних аудитов) ведётся без ожидания
+внешнего аудита — не реже квартала и после каждого внешнего аудита;
+отчёт `doc/ai/audit/YYYY-MM-internal-audit-*.md` содержит охват,
+таблицу классов (CWE и/или C-01..C-12), повторяемость, пробелы SPEC и
+меры (`SPEC-F-security.md` §12). Проверка: GATE `make secdev-check`,
+ревью.
+REQ-SDL-002 (MUST) Повтор класса ошибок (2+ находки) требует
+требования/инварианта SPEC, детектора/гейта или чек-листа и
+регресс-теста; повтор без меры запрещён (исключение — `D-*` с датой
+пересмотра). Классы — `SPEC-F-security.md` §7, чек-лист —
+`checklists/secure-development.md`. Проверка: `make secdev-check`.
+REQ-SDL-003 (MUST) Каждый новый баг-отчёт содержит класс (CWE и/или
+C-01..C-12), первопричину, меру предотвращения класса и регресс-тест
+(`templates/bug.md` §0); без классификации дефект не закрывается.
+Проверка: `make audit-check`, `make secdev-check`.
+REQ-SDL-004 (MUST) Минимальный набор практик безопасной разработки —
+`SPEC-J` §4a (NIST SSDF: 8 практик, OWASP ASVS: 7 тем); каждый
+отмеченный пункт имеет ссылку на REQ/тест/процедуру, `N/A` — с
+причиной. Полноценное соответствие стандартам не заявляется.
+Проверка: `make secdev-check`.
+REQ-SDL-005 (MUST) Нормативные приложения: безопасность —
+`SPEC-F-security.md`, внешние нормы — `SPEC-J-external-norms.md`,
+нормативные ссылки — `SPEC-U-normative-refs.md`; гейт `make
+secdev-check` входит в `process-check`. Проверка: GATE `make
+secdev-check`.
+
 ---
 
 ## 11. ПРОЦЕССЫ: РОЛИ, ИЗМЕНЕНИЯ, ДЕФЕКТЫ, АУДИТ

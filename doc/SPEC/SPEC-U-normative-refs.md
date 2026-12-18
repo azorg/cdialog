@@ -1,17 +1,41 @@
-# cdialog — СПЕЦИФИКАЦИЯ: КАТАЛОГ ССЫЛОК
+# cdialog — СПЕЦИФИКАЦИЯ: НОРМАТИВНЫЕ ССЫЛКИ
 
 | Поле | Значение |
 |---|---|
-| doc/SPEC/SPEC-U-normative-refs.txt | Дата: 2026.12.12 |
-| Автор: AI-ассистент (пилот ai-rnd) | Статус: действует |
+| doc/SPEC/SPEC-U-normative-refs.md | Дата: 2026.12.18 |
+| Автор: AI-ассистент (pi) | Статус: действует |
 
-| Источник | Редакция | Что даёт | Где | Статус |
-|---|---|---|---|---|
-| ISO/IEC/IEEE 29148 | 2018 | требования | SPEC | APPLIED |
-| RFC 2119/8174 | 1997/2017 | MUST/SHOULD/MAY | SPEC | APPLIED |
-| dialog(1) | текущая | CLI/коды/опции (функциональный паритет) | SPEC §2-§4 | INFORMATIVE |
-| Go stdlib | 1.27 | язык/API | код | APPLIED |
-| tcell/v2 | текущая | TUI/терминал | код | APPLIED |
-| ISO 9001 | 2015 | документы/записи | doc/ai | APPLIED |
-| ГОСТ Р 56939 | 2016 | безопасная разработка | F/J | APPLIED |
-| ISO/IEC 15408/ФСТЭК | - | СЗИ | S | NOT_APPLICABLE |
+Полные названия, редакции и ссылки на внешние источники, на которые
+ссылаются `SPEC-F-security.md` и `SPEC-J-external-norms.md`. Статусы
+применения — в `SPEC-J` (APPLIED/INFORMATIVE/NOT_APPLICABLE).
+
+## 1. Стандарты и документы
+
+| ID | Документ | Редакция (ориентир) | Статус в проекте |
+|---|---|---|---|
+| U-01 | ISO 9001 «Системы менеджмента качества. Требования» | 2015 | APPLIED (принципы, §7.5) |
+| U-02 | ISO/IEC/IEEE 29148 «Требования к инженерии систем и ПО» | 2018 | APPLIED (качество требований) |
+| U-03 | ГОСТ Р 56939 «Защита информации. Разработка безопасного программного обеспечения. Общие требования» | 2016 | APPLIED (безопасная разработка) |
+| U-04 | NIST SP 800-218 «Secure Software Development Framework (SSDF)» | v1.1 (2022) | APPLIED (8 практик, §4a) |
+| U-05 | OWASP ASVS «Application Security Verification Standard» | 4.0.3 (ориентир) | APPLIED (7 тем, §4a) |
+| U-06 | OWASP Top 10 | 2021 (ориентир) | INFORMATIVE |
+| U-07 | CWE Top 25 «Most Dangerous Software Weaknesses» | актуальный | INFORMATIVE (классы ошибок) |
+| U-08 | ISO/IEC 27034 «Инженерия безопасности приложений» | 2011 | INFORMATIVE (модель угроз) |
+| U-09 | ISO/IEC 15408 «Common Criteria» | актуальный | NOT_APPLICABLE (cdialog не СЗИ) |
+| U-10 | RFC 2119 / RFC 8174 (MUST/SHOULD/MAY) | 1997/2017 | APPLIED (словарь требований) |
+| U-11 | SLSA / OpenSSF Scorecard | актуальный | INFORMATIVE (цепочка поставки) |
+| U-12 | dialog(1) 1.3 | 1.3 | APPLIED (функциональный паритет CLI/кодов/опций) |
+| U-13 | Go stdlib / tcell/v2 | Go 1.27 / текущая | APPLIED (язык/API/TUI) |
+
+## 2. Правила
+
+2.1. Редакции и статусы пересматриваются раз в год или при смене
+    регуляторики (`SPEC-J` §1.5); изменение — через CR.
+2.2. Ссылка на стандарт не означает сертификацию/соответствие; формулировки
+    «применяем положения», «ориентир» — обязательны.
+2.3. Полнотекстовые внешние документы в репозиторий не копируются.
+
+## 3. Ссылки
+
+`doc/SPEC/SPEC-J-external-norms.md`, `SPEC-F-security.md`,
+`SPEC-S-certification.md`.

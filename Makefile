@@ -28,7 +28,7 @@ COVER_FILE := test-cover.out
 COVER_HTML := test-cover.html
 
 .PHONY: all build run demo test test-race cover vet fmt simplify fmt-check \
-	check ci install uninstall clean help readme readme-check code-docrefs
+	check ci install uninstall clean help readme readme-check code-docrefs secdev-check
 
 help:
 	@echo "cdialog $(VERSION_STR) - targets:"
@@ -195,7 +195,7 @@ brief:
 AI_RND ?= $(HOME)/work/ai-rnd
 PLAN_SINCE ?= 4
 
-process-check: change-check plan-check decisions evidence-check debt-check debt-selftest changelog-check qa-check idea-check audit-check
+process-check: change-check plan-check decisions evidence-check debt-check debt-selftest changelog-check qa-check idea-check audit-check secdev-check
 
 change-check: ## пакеты изменения SPEC
 	@if [ -f "$(AI_RND)/tools/change_check.py" ]; then \
@@ -244,6 +244,9 @@ debt-selftest: ## негативная фикстура гейта техдол�
 
 audit-check: ## процесс внешнего аудита и дефектов (REGULATION §5.16)
 	@python3 scripts/audit-check.py
+
+secdev-check: ## требования безопасной разработки (REGULATION §6.9)
+	@python3 scripts/secdev-check.py
 
 idea-pdf: ## IDEA.md -> IDEA.pdf (производный артефакт)
 	@if [ -f IDEA.md ]; then \

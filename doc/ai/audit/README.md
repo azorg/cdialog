@@ -32,3 +32,18 @@
 `templates/external-audit-report.md`. Баг-отчёты — по
 `templates/bug.md`; при наличии `forked/` — реестр
 `doc/FORK-BUGS.md`. Гейт — `make audit-check` (в `process-check`).
+
+## Внутренний аудит всех ошибок (2026-12-18)
+
+Внутренний аудит охватывает ВСЕ ошибки (свои, тестовые, находки
+внешних аудитов) — не реже квартала и после каждого внешнего аудита
+(ai-rnd REGULATION §6.9; `SPEC-F-security.md` §12, `REQ-SDL-001`).
+Отчёт — `doc/ai/audit/YYYY-MM-internal-audit-*.md`: охват, таблица
+классов `CWE`/`C-01..C-12`, повторяемость, пробелы SPEC, меры.
+Повтор класса (2+ находки) требует требования SPEC, детектора/гейта
+(или чек-листа) и регресс-теста (`REQ-SDL-002`); чек-лист —
+`checklists/secure-development.md`. Каждый новый баг-отчёт содержит
+класс (`CWE`/`C-NN`), меру предотвращения класса и регресс
+(`templates/bug.md` §0). Первый отчёт —
+`doc/ai/audit/2026-12-internal-audit-all-errors.md`. Гейт — `make
+secdev-check` (входит в `process-check`).

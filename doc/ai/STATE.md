@@ -116,3 +116,13 @@ TD-006 (Astra/Aurora) принят по протоколу
   `tests/debt-gate.sh`, `make brief` показывает очередь и флаг.
 - TD-006 подтверждён решением D-05; активного долга нет, красный флаг
   НЕТ; старые записи не переписаны.
+
+## Миграция ai-rnd §6.9: безопасная разработка (2026-12-18)
+
+- План `0008`; `SPEC-F-security.md`, `SPEC-J-external-norms.md`,
+  `SPEC-U-normative-refs.md`, `REQ-SDL-001..005` (SPEC §10), чек-лист
+  `checklists/secure-development.md`, `templates/bug.md` §0;
+- внутренний аудит всех ошибок:
+  `doc/ai/audit/2026-12-internal-audit-all-errors.md` (баги 0001, 0002);
+- гейт `make secdev-check` (в `process-check`), тесты
+  `secdev_process_test.go`; код и контракты не менялись.

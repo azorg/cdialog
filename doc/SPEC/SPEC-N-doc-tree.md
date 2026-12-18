@@ -11,14 +11,15 @@
     doc/SPEC/SPEC.md      нормативное ядро
     IDEA.md/IDEA.pdf      замысел (информативный живой артефакт, корень;
                           PDF производный, make idea-pdf/idea-check)
-    doc/SPEC/SPEC-A..U     приложения (A-G, H, I, J, N, O, R, S, U)
+    doc/SPEC/SPEC-A..U     приложения (A-G, H, I, J, N, O, R, S, U;
+                           F безопасность, J внешние нормы, U ссылки)
     doc/SPEC/SPEC-T-debt.md управление техническим долгом (приложение T)
     doc/SPEC/README.md    индекс/правила
 ```
 
 ## 2. Рабочие
 
-doc/ai/{plans,bugs,audit,debt,quality,index,STATE.txt}; templates/ (protocol, load-report, bug, external-audit, external-audit-report, debt); AGENT-LOG.md; AGENTS.md; doc/CODING-STANDARD.md; README.md; VERSION.txt.
+doc/ai/{plans,bugs,audit,debt,quality,index,STATE.txt}; templates/ (protocol, load-report, bug, external-audit, external-audit-report, debt); checklists/ (secure-development.md); AGENT-LOG.md; AGENTS.md; doc/CODING-STANDARD.md; README.md; VERSION.txt.
 
 ## 3. Эксплуатация и руководство
 

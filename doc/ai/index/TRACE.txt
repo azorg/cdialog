@@ -70,6 +70,11 @@ REQ-OBS-004 | process_test.go:Test_Process_NoTTYGate | -
 REQ-QA-001 | process_test.go:Test_Process_QAGates | -
 REQ-QA-002 | process_test.go:Test_Process_MatrixGate | -
 REQ-ROLE-001 | process_test.go:Test_Process_RoleAndReview | -
+REQ-SDL-001 | secdev_process_test.go:Test_Process_SecdevAuditAndGate | -
+REQ-SDL-002 | secdev_process_test.go:Test_Process_SecdevAuditAndGate | -
+REQ-SDL-003 | secdev_process_test.go:Test_Process_SecdevAuditAndGate | -
+REQ-SDL-004 | secdev_process_test.go:Test_Process_SecdevArtifacts | -
+REQ-SDL-005 | secdev_process_test.go:Test_Process_SecdevArtifacts | -
 REQ-SEC-001 | pty_linux_test.go:Test_PTY_Password_OkButtonKeepsValue | -
 REQ-SEC-001 | ui_test.go:Test_UI_Password_OkButtonKeepsValue | -
 REQ-UI-001 | layout_test.go:Test_Layout_FrameIntact | -
