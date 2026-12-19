@@ -126,3 +126,14 @@ TD-006 (Astra/Aurora) принят по протоколу
   `doc/ai/audit/2026-12-internal-audit-all-errors.md` (баги 0001, 0002);
 - гейт `make secdev-check` (в `process-check`), тесты
   `secdev_process_test.go`; код и контракты не менялись.
+
+## 2026-12-19: внедрение research 0018 (безопасная разработка Go)
+
+- Внесены safety/security, Go-профиль, class-sweep/валидация,
+  RG-01/RG-02 и контрольный проход классификации в
+`doc/SPEC/SPEC-F-security.md` и
+  `checklists/secure-development.md`; обновлён шаблон бага.
+- Добавлены скилы `.agents/skills/safe-go/SKILL.md` и
+  `.agents/skills/security-audit/SKILL.md`.
+- Код и контракты не менялись; гейты — см. журнал.
+
