@@ -420,7 +420,7 @@ func (u *ui) streamBox(c *Command) int {
 
 // prgBox выполняет команду через shell и показывает объединённый вывод.
 func (u *ui) prgBox(c *Command) int {
-	cmd := exec.Command("sh", "-c", c.Cmd)
+	cmd := exec.Command("sh", "-c", c.Cmd) // safe-go-scan:ignore D-014: prgBox по контракту выполняет команду через shell
 	pr, pw := io.Pipe()
 	cmd.Stdout = pw
 	cmd.Stderr = pw
